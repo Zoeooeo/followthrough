@@ -60,4 +60,54 @@ RSpec.describe "The toolbar", type: :request do
 
     expect(toolbar).to include(resident_path(resident))
   end
+
+  it "links the name of a single family to its page instead of offering a menu" do
+    _amy, resident = sign_in_to_family(name: "Amy")
+
+    get resident_path(resident)
+
+    expect(toolbar).not_to include("family-switcher", "Overview")
+    expect(toolbar_link_to(resident_path(resident))).to include('aria-current="page"')
+    expect(toolbar).to include(resident.name)
+  end
+
+  it "lets someone in two families switch between them from the name" do
+    amy, first = sign_in_to_family(name: "Amy")
+    second = create_resident(name: "Robert Lee")
+    add_member(second, amy)
+
+    get resident_path(second)
+
+    menu = toolbar[/<details class="family-switcher">.*?<\/details>/m]
+    expect(menu).to include("Switch family, now showing Robert Lee", resident_path(first), resident_path(second))
+    expect(toolbar_link_to(resident_path(second))).to include('aria-current="true"')
+    expect(toolbar_link_to(resident_path(first))).not_to include("aria-current")
+  end
+
+  it "points the home page toolbar to the family looked at last" do
+    amy, first = sign_in_to_family(name: "Amy")
+    second = create_resident(name: "Robert Lee")
+    add_member(second, amy)
+
+    get resident_visits_path(second)
+    get root_path
+    expect(toolbar).to include(resident_brief_path(second))
+
+    get resident_path(first)
+    get root_path
+    expect(toolbar).to include(resident_brief_path(first))
+  end
+
+  it "falls back to the first family when the last one is no longer the person's" do
+    amy, first = sign_in_to_family(name: "Amy")
+    second = create_resident(name: "Robert Lee")
+    membership = add_member(second, amy)
+
+    get resident_path(second)
+    membership.destroy
+    get root_path
+
+    expect(toolbar).to include(resident_brief_path(first))
+    expect(toolbar).not_to include("Robert Lee")
+  end
 end

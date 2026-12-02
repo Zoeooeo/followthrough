@@ -1,10 +1,36 @@
-<%# Every main part of the app one tap away, for the family on screen (or the first family). %>
+<%# Every main part of the app one tap away, for the family on screen (or the one looked at last). %>
 <% resident = toolbar_resident %>
 <nav class="toolbar no-print" aria-label="Main">
   <%= toolbar_link "Home", root_path, "home", exact: true %>
   <% if resident %>
-    <span class="toolbar-family"><%= resident.name %></span>
-    <%= toolbar_link "Overview", resident_path(resident), "overview", exact: true %>
+    <span class="toolbar-family">
+      <% families = current_user.residents.order(:name).to_a %>
+      <% if families.size > 1 %>
+        <%# Several families: the name opens a menu to switch between them. Works without JavaScript. %>
+        <details class="family-switcher">
+          <summary class="toolbar-link" aria-label="Switch family, now showing <%= resident.name %>">
+            <%= render "layouts/toolbar_icon", name: "overview" %><span><%= resident.name %></span>
+            <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <ul>
+            <% families.each do |family| %>
+              <li>
+                <%= link_to resident_path(family), aria: { current: ("true" if family == resident) } do %>
+                  <% if family == resident %>
+                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                  <% else %>
+                    <span class="spacer" aria-hidden="true"></span>
+                  <% end %>
+                  <%= family.name %>
+                <% end %>
+              </li>
+            <% end %>
+          </ul>
+        </details>
+      <% else %>
+        <%= toolbar_link resident.name, resident_path(resident), "overview", exact: true %>
+      <% end %>
+    </span>
     <%= toolbar_link "Visits", resident_visits_path(resident), "visits" %>
     <%= toolbar_link "Concerns", resident_care_concerns_path(resident), "concerns" %>
     <%= toolbar_link "Brief", resident_brief_path(resident), "brief" %>

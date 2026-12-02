@@ -42,6 +42,7 @@ class ResidentsController < ApplicationController
 
   def set_own_resident
     @resident = current_user.residents.find(params[:id])
+    remember_resident
   end
 
   def require_organizer

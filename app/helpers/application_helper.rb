@@ -64,11 +64,13 @@ module ApplicationHelper
     tag.div(class: "empty-state") { render("shared/empty_#{art}") + tag.p(message) }
   end
 
-  # The family the toolbar points to: the one on screen, or else the first family the person belongs to.
+  # The family the toolbar points to: the one on screen, else the one looked at last
+  # (if the person is still in it), else the first by name.
   def toolbar_resident
     return @resident if @resident&.persisted?
 
-    current_user.residents.order(:name).first
+    families = current_user.residents
+    families.find_by(id: session[:last_resident_id]) || families.order(:name).first
   end
 
   # A toolbar link marked as the current page. Most links also stay marked on the pages beneath them.

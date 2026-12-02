@@ -48,6 +48,12 @@ class ApplicationController < ActionController::Base
   # Only family members can see a resident. Everyone else gets the same page as a missing record.
   def set_resident
     @resident = current_user.residents.find(params[:resident_id])
+    remember_resident
+  end
+
+  # The toolbar on the home page points to the family the person looked at last.
+  def remember_resident
+    session[:last_resident_id] = @resident.id
   end
 
   def render_not_found

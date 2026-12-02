@@ -42,7 +42,19 @@
       .toolbar-link svg { width: 22px; height: 22px; flex: none; }
       .toolbar-link:hover { border-color: var(--navy); background: #fff; }
       .toolbar-link[aria-current="page"] { background: var(--navy); color: #fff; }
-      .toolbar-family { font-weight: 900; color: var(--muted); margin-left: 8px; padding: 0 6px 0 14px; border-left: 2px solid var(--sky); }
+      .toolbar-family { display: inline-flex; align-items: center; margin-left: 6px; padding-left: 10px; border-left: 2px solid var(--sky); }
+      .family-switcher { position: relative; }
+      .family-switcher summary { list-style: none; cursor: pointer; }
+      .family-switcher summary::-webkit-details-marker { display: none; }
+      .family-switcher summary .chevron { width: 18px; height: 18px; transition: transform .15s; }
+      .family-switcher[open] summary { background: #fff; border-color: var(--navy); }
+      .family-switcher[open] summary .chevron { transform: rotate(180deg); }
+      .family-switcher ul { position: absolute; z-index: 20; top: calc(100% + 8px); left: 0; min-width: 240px; list-style: none;
+                            margin: 0; padding: 6px; background: #fff; border: 3px solid var(--navy); border-radius: 18px; box-shadow: var(--sticker); }
+      .family-switcher li a { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 12px; border-radius: 12px;
+                              font-weight: 800; color: var(--navy); text-decoration: none; }
+      .family-switcher li a:hover, .family-switcher li a[aria-current="true"] { background: var(--soft); }
+      .family-switcher .spacer { width: 20px; flex: none; }
       .toolbar-end { margin-left: auto; }
 
       /* Tabs on the resident page: radio buttons and labels, so they work without JavaScript */
@@ -224,8 +236,9 @@
         .list li .row-main { flex-basis: 100%; }
         .banner > svg { border-left: 0; border-top: 3px solid var(--navy); max-width: none; }
         h1, .hero-title { font-size: 32px; }
-        .toolbar { flex-wrap: nowrap; overflow-x: auto; padding: 6px 10px; }
-        .toolbar-link span, .toolbar-family { white-space: nowrap; }
+        .toolbar { padding: 6px 10px; }
+        .toolbar-link { padding: 4px 10px; }
+        .toolbar-link span { white-space: nowrap; }
       }
       @media (prefers-reduced-motion: reduce) { .button:active, input[type=submit]:active, button:active { transform: none; } }
       @media print {
