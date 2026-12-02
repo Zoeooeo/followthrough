@@ -1,0 +1,14 @@
+<%# Every main part of the app one tap away, for the family on screen (or the first family). %>
+<% resident = toolbar_resident %>
+<nav class="toolbar no-print" aria-label="Main">
+  <%= toolbar_link "Home", root_path, "home", exact: true %>
+  <% if resident %>
+    <span class="toolbar-family"><%= resident.name %></span>
+    <%= toolbar_link "Overview", resident_path(resident), "overview", exact: true %>
+    <%= toolbar_link "Visits", resident_visits_path(resident), "visits" %>
+    <%= toolbar_link "Concerns", resident_care_concerns_path(resident), "concerns" %>
+    <%= toolbar_link "Brief", resident_brief_path(resident), "brief" %>
+    <%= toolbar_link "Family", resident_memberships_path(resident), "family" %>
+  <% end %>
+  <span class="toolbar-end"><%= toolbar_link "Guide", tour_path, "guide" %></span>
+</nav>

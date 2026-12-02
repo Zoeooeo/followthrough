@@ -159,6 +159,23 @@ RSpec.describe "Residents", type: :request do
                                        "No visits logged yet.")
     end
 
+    it "opens on rechecks when one is due, otherwise on open concerns" do
+      amy, resident = sign_in_to_family(name: "Amy")
+
+      get resident_path(resident)
+      expect(response.body).to include('id="tab-concerns" class="tab-radio" checked')
+
+      report_fixed(create_concern(resident, opened_by: user_named("David")), recheck_assignee: amy)
+      get resident_path(resident)
+      expect(response.body).to include('id="tab-rechecks" class="tab-radio" checked', "Rechecks due <span class=\"count\">1</span>")
+    end
+
+    it "opens on the Signal Card after a search" do
+      _amy, resident = sign_in_to_family(name: "Amy")
+      get resident_path(resident, q: "knee")
+      expect(response.body).to include('id="tab-signals" class="tab-radio" checked')
+    end
+
     it "filters the Signal Card by a search" do
       _amy, resident = sign_in_to_family(name: "Amy")
       create_signal(resident, need: "Thirst")

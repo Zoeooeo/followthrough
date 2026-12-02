@@ -64,6 +64,21 @@ module ApplicationHelper
     tag.div(class: "empty-state") { render("shared/empty_#{art}") + tag.p(message) }
   end
 
+  # The family the toolbar points to: the one on screen, or else the first family the person belongs to.
+  def toolbar_resident
+    return @resident if @resident&.persisted?
+
+    current_user.residents.order(:name).first
+  end
+
+  # A toolbar link marked as the current page. Most links also stay marked on the pages beneath them.
+  def toolbar_link(label, path, icon, exact: false)
+    active = exact ? current_page?(path) : request.path.start_with?(path)
+    link_to(path, class: "toolbar-link", aria: { current: ("page" if active) }) do
+      render("layouts/toolbar_icon", name: icon) + tag.span(label)
+    end
+  end
+
   def short_date(date)
     date.to_date.strftime("%B %-d, %Y")
   end

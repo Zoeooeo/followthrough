@@ -1,0 +1,23 @@
+<% content_for :title, "Guide" %>
+
+<ol class="tour-steps" aria-label="Step <%= @step %> of <%= ToursController::STEPS %>">
+  <% 1.upto(ToursController::STEPS) do |number| %>
+    <%= tag.li class: token_list(done: number < @step, current: number == @step) %>
+  <% end %>
+</ol>
+
+<section class="panel tour" id="tour-step">
+  <%= render "tours/step_#{@step}" %>
+</section>
+
+<div class="actions">
+  <% if @step > 1 %>
+    <%= link_to "Back", tour_path(step: @step - 1), class: "button secondary" %>
+  <% end %>
+  <% if @step < ToursController::STEPS %>
+    <%= link_to "Next", tour_path(step: @step + 1), class: "button" %>
+    <%= button_to "Skip the guide", tour_path, method: :patch, class: "secondary" %>
+  <% else %>
+    <%= button_to "Finish the guide", tour_path, method: :patch %>
+  <% end %>
+</div>

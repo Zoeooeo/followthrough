@@ -33,8 +33,23 @@
   <%= render "shared/room_illustration", resident: @resident %>
 </section>
 
-<section id="rechecks-due" class="panel">
-  <h2 style="margin-top: 0">Rechecks due</h2>
+<%# Four tabs instead of one long page. It opens on whatever needs attention first. %>
+<% open_tab = if @query.present? then "signals" elsif @rechecks_due.any? then "rechecks" else "concerns" end %>
+<% tabs = [["rechecks", "Rechecks due", @rechecks_due.size], ["concerns", "Open concerns", @open_concerns.size],
+           ["visits", "Recent visits", nil], ["signals", "Signal Card", @signal_items.size]] %>
+<div class="tabs">
+  <% tabs.each do |key, _label, _count| %>
+    <input type="radio" name="resident-tab" id="tab-<%= key %>" class="tab-radio"<%= " checked" if key == open_tab %>>
+  <% end %>
+  <div class="tab-list">
+    <% tabs.each do |key, label, count| %>
+      <label for="tab-<%= key %>"><%= label %><% if count %> <span class="count"><%= count %></span><% end %></label>
+    <% end %>
+  </div>
+  <div class="tab-panels">
+
+<section id="rechecks-due" class="panel tab-panel">
+  <h2>Rechecks due</h2>
   <% if @rechecks_due.any? %>
     <ul class="list">
       <% @rechecks_due.each do |concern| %>
@@ -62,7 +77,7 @@
   <% end %>
 </section>
 
-<section id="concerns">
+<section id="concerns" class="panel tab-panel">
   <h2>Open concerns</h2>
   <% if @open_concerns.any? %>
     <ul class="list">
@@ -81,7 +96,7 @@
   </div>
 </section>
 
-<section id="recent-visits">
+<section id="recent-visits" class="panel tab-panel">
   <h2>Recent visits</h2>
   <% if @recent_visits.any? %>
     <ul class="list">
@@ -104,7 +119,7 @@
   <% end %>
 </section>
 
-<section id="signal-card">
+<section id="signal-card" class="panel tab-panel">
   <h2>Signal Card</h2>
   <p class="disclaimer">Family observations, not medical judgment. Ask staff or her doctor about anything medical.</p>
 
@@ -148,3 +163,6 @@
 
   <p><%= link_to "Add a signal", new_resident_signal_item_path(@resident), class: "button" %></p>
 </section>
+
+  </div>
+</div>

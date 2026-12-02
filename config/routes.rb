@@ -7,6 +7,7 @@ Rails.application.routes.draw do
   post "sign_in", to: "sessions#create"
   delete "sign_out", to: "sessions#destroy"
   resource :demo, only: %i[create destroy]
+  resource :tour, only: %i[show update]
 
   get "join", to: "memberships#new"
   post "join", to: "memberships#create"

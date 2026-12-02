@@ -2,6 +2,21 @@
 
 <h1>Hi, <%= current_user.name %></h1>
 
+<% if current_user.tour_finished_at.nil? %>
+  <%# New people are offered the five-step guide until they finish or hide it. %>
+  <section id="tour-offer" class="panel" style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+    <%= topic_tile("note", big: true) %>
+    <div style="flex: 1 1 260px">
+      <h2 style="margin: 0">New to FollowThrough?</h2>
+      <p style="margin: 4px 0 0">A five-step guide explains what each part does, in about a minute.</p>
+    </div>
+    <div class="actions" style="margin: 0">
+      <%= link_to "Take the 5-step guide", tour_path, class: "button" %>
+      <%= button_to "Hide this", tour_path, method: :patch, class: "secondary" %>
+    </div>
+  </section>
+<% end %>
+
 <section id="my-rechecks" class="panel">
   <h2 style="margin-top: 0">Your rechecks</h2>
   <% if @my_rechecks.any? %>
