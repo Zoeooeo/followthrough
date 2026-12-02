@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_11_23_000002) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_01_000001) do
   create_table "care_concerns", force: :cascade do |t|
     t.integer "resident_id", null: false
     t.integer "signal_item_id"
@@ -62,6 +62,8 @@ ActiveRecord::Schema[7.2].define(version: 2026_11_23_000002) do
     t.datetime "updated_at", null: false
     t.string "invite_code", null: false
     t.boolean "demo", default: false, null: false
+    t.string "contact_name"
+    t.string "contact_phone"
     t.index ["invite_code"], name: "index_residents_on_invite_code", unique: true
   end
 
@@ -94,6 +96,13 @@ ActiveRecord::Schema[7.2].define(version: 2026_11_23_000002) do
     t.integer "recorded_by_id"
     t.index ["care_concern_id"], name: "index_staff_responses_on_care_concern_id"
     t.index ["recorded_by_id"], name: "index_staff_responses_on_recorded_by_id"
+  end
+
+  create_table "usage_events", force: :cascade do |t|
+    t.string "name", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["name", "created_at"], name: "index_usage_events_on_name_and_created_at"
   end
 
   create_table "users", force: :cascade do |t|

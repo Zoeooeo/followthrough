@@ -1,0 +1,14 @@
+<svg class="avatar" width="<%= size %>" height="<%= size %>" viewBox="0 0 48 48" aria-hidden="true">
+  <circle cx="24" cy="24" r="22" fill="<%= look[:bg] %>" stroke="#2e4372" stroke-width="2.5"/>
+  <circle cx="24" cy="26" r="10" fill="<%= look[:skin] %>"/>
+  <% if look[:hair_style] == "short" %>
+    <path d="M14 22c1-12 19-12 20 0-6-4-14-4-20 0z" fill="<%= look[:hair] %>"/>
+  <% elsif look[:hair_style] == "bob" %>
+    <path d="M12 25c0-15 24-15 24 0l-2 6c-1-10-19-12-20-1z" fill="<%= look[:hair] %>"/>
+  <% elsif look[:hair_style] == "bun" %>
+    <path d="M13 24c0-13 22-13 22 0-4-3-18-3-22 0z" fill="<%= look[:hair] %>"/><circle cx="24" cy="12" r="5" fill="<%= look[:hair] %>"/>
+  <% else %>
+    <path d="M13 24c-3-6 2-13 7-12 2-3 7-3 9 0 5-1 9 6 6 12-3-4-19-4-22 0z" fill="<%= look[:hair] %>"/>
+  <% end %>
+  <path d="M10 46c2-9 26-9 28 0" fill="<%= look[:shirt] %>"/>
+</svg>

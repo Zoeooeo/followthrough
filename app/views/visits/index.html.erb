@@ -12,15 +12,15 @@
       <% @visits.each do |visit| %>
         <tr id="<%= dom_id(visit, :row) %>">
           <td><%= link_to short_date(visit.visited_on), resident_visit_path(@resident, visit) %></td>
-          <td><%= visit.user.name %></td>
-          <td><%= visit.mood_label %></td>
+          <td><span class="mood"><%= avatar(visit.user, size: 32) %><%= visit.user.name %></span></td>
+          <td><span class="mood"><%= mood_face(visit.mood, size: 28) %><%= visit.mood_label %></span></td>
           <td><%= visit.signal_items.map(&:need).sort.join(", ").presence || "None" %></td>
         </tr>
       <% end %>
     </tbody>
   </table>
 <% else %>
-  <p>No visits logged yet.</p>
+  <%= empty_state "No visits logged yet.", art: "door" %>
 <% end %>
 
 <p><%= link_to "Log a visit", new_resident_visit_path(@resident), class: "button" %></p>

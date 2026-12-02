@@ -1,30 +1,35 @@
 <% content_for :title, @care_concern.title %>
 
 <p><%= link_to "Back to #{@resident.name}", resident_path(@resident) %></p>
-<h1><%= @care_concern.title %></h1>
-<p id="concern-status">Status: <%= status_badge(@care_concern) %></p>
+<div class="card-head" style="margin: 8px 0 4px">
+  <%= concern_tile(@care_concern, big: true) %>
+  <div>
+    <h1 style="margin: 0"><%= @care_concern.title %></h1>
+    <p id="concern-status" style="margin: 4px 0 0">Status: <%= status_badge(@care_concern) %></p>
+  </div>
+</div>
 <%= render "care_concerns/progress", concern: @care_concern %>
 
 <%= render "shared/errors", record: @staff_response %>
 <%= render "shared/errors", record: @failed_assignment %>
 
-<dl>
+<dl class="details">
   <dt>What fixed looks like</dt>
   <dd><%= @care_concern.fixed_goal %></dd>
   <dt>Opened by</dt>
-  <dd><%= @care_concern.opened_by.name %> on <%= short_date(@care_concern.created_at) %></dd>
+  <dd><span class="mood"><%= avatar(@care_concern.opened_by, size: 32) %><span><%= @care_concern.opened_by.name %> on <%= short_date(@care_concern.created_at) %></span></span></dd>
   <% if @care_concern.visit %>
     <dt>Noticed during</dt>
     <dd><%= link_to "The visit on #{short_date(@care_concern.visit.visited_on)}", resident_visit_path(@resident, @care_concern.visit) %></dd>
   <% end %>
   <% if @care_concern.signal_item %>
     <dt>Related signal</dt>
-    <dd><%= @care_concern.signal_item.need %></dd>
+    <dd><span class="mood"><%= signal_tile(@care_concern.signal_item) %><%= @care_concern.signal_item.need %></span></dd>
   <% end %>
   <% if @care_concern.status_reported_fixed? %>
     <dt>Recheck</dt>
     <% if @care_concern.assigned_to %>
-      <dd id="recheck-assignee">Recheck assigned to <%= @care_concern.assigned_to.name %></dd>
+      <dd id="recheck-assignee"><span class="mood"><%= avatar(@care_concern.assigned_to, size: 32) %><span>Recheck assigned to <%= @care_concern.assigned_to.name %></span></span></dd>
     <% else %>
       <dd id="recheck-assignee">Not assigned. Anyone except <%= @care_concern.opened_by.name %> can check it.</dd>
     <% end %>
@@ -78,6 +83,9 @@
   <section id="staff-response-form" class="panel staff">
     <h2 style="margin-top: 0">Record what staff said</h2>
     <p class="hint">Saving changes the status to Reported fixed. A relative still needs to check the fix.</p>
+    <% if @resident.contact? %>
+      <p id="ask-contact">Not sure whom to ask? <%= @resident.name %>'s contact at the facility: <%= render "residents/contact", resident: @resident %></p>
+    <% end %>
 
     <%= form_with model: @staff_response, url: resident_care_concern_staff_responses_path(@resident, @care_concern) do |form| %>
       <div class="field">
@@ -117,17 +125,25 @@
   <h2>History</h2>
   <ol class="timeline">
     <li class="family">
-      <span class="who">Family · <%= short_date(@care_concern.created_at) %></span><br>
-      Opened by <%= @care_concern.opened_by.name %>
+      <%= avatar(@care_concern.opened_by) %>
+      <span>
+        <span class="who">Family · <%= short_date(@care_concern.created_at) %></span><br>
+        Opened by <%= @care_concern.opened_by.name %>
+      </span>
     </li>
     <% @care_concern.timeline.each do |entry| %>
       <% if entry.is_a?(StaffResponse) %>
         <li class="staff" id="<%= dom_id(entry) %>">
-          <span class="who">Staff said · <%= entry.staff_name %> · <%= short_date(entry.said_on) %> · recorded by <%= entry.recorded_by.name %></span><br>
-          "<%= entry.statement %>"
+          <%= render "shared/staff_avatar" %>
+          <span>
+            <span class="who">Staff said · <%= entry.staff_name %> · <%= short_date(entry.said_on) %> · recorded by <%= entry.recorded_by.name %></span><br>
+            "<%= entry.statement %>"
+          </span>
         </li>
       <% else %>
         <li class="family" id="<%= dom_id(entry) %>">
+          <%= avatar(entry.checked_by) %>
+          <span>
           <span class="who">
             Family saw · <%= entry.checked_by.name %> · <%= short_date(entry.created_at) %>
             <% if entry.visit %>
@@ -135,6 +151,7 @@
             <% end %>
           </span><br>
           <strong><%= entry.result_label %></strong><%= ". #{entry.note}" if entry.note.present? %>
+          </span>
         </li>
       <% end %>
     <% end %>

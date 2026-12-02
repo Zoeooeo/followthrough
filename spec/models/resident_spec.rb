@@ -72,6 +72,30 @@ RSpec.describe Resident, type: :model do
     end
   end
 
+  describe "facility contact" do
+    it "counts a name or a phone as a contact" do
+      expect(Resident.new(contact_name: "Maria R.")).to be_contact
+      expect(Resident.new(contact_phone: "212 555 0142")).to be_contact
+      expect(Resident.new).not_to be_contact
+    end
+
+    it "accepts common phone formats and rejects letters" do
+      expect(Resident.new(name: "Linda Chen", contact_phone: "+1 (212) 555-0142")).to be_valid
+
+      resident = Resident.new(name: "Linda Chen", contact_phone: "call the desk")
+      expect(resident).not_to be_valid
+      expect(resident.errors.full_messages).to include("Contact phone can only use numbers, spaces and + - ( )")
+    end
+
+    it "rejects a phone number longer than 30 characters" do
+      expect(Resident.new(name: "Linda Chen", contact_phone: "1" * 31)).not_to be_valid
+    end
+
+    it "makes a link a phone can dial" do
+      expect(Resident.new(contact_phone: "+1 (212) 555-0142").contact_phone_link).to eq("tel:+12125550142")
+    end
+  end
+
   describe "#location" do
     it "joins the facility and room" do
       expect(Resident.new(facility: "Greenview Nursing Home", room: "214").location).to eq("Greenview Nursing Home, Room 214")

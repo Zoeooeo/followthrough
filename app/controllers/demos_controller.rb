@@ -6,6 +6,7 @@ class DemosController < ApplicationController
 
   def create
     sign_in(DemoFamily.create!)
+    UsageEvent.record("demo_started")
     redirect_to root_path, notice: "Welcome! This demo family was made just for you, so nothing you do here is shared."
   end
 

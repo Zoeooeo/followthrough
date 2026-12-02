@@ -17,7 +17,7 @@
     <% Visit::MOODS.each do |mood| %>
       <div class="radio">
         <%= form.radio_button :mood, mood %>
-        <%= form.label "mood_#{mood}", mood.humanize %>
+        <%= form.label "mood_#{mood}", class: "mood", style: "display: inline-flex; margin-left: 6px; font-weight: 700" do %><%= mood_face(mood, size: 32) %><%= mood.humanize %><% end %>
       </div>
     <% end %>
   </fieldset>

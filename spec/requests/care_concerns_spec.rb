@@ -105,6 +105,15 @@ RSpec.describe "Concerns", type: :request do
       expect(response.body).not_to include("Check it on your next visit")
     end
 
+    it "shows the facility contact next to the staff response form when the family has one" do
+      get resident_care_concern_path(resident, concern)
+      expect(response.body).not_to include("Not sure whom to ask?")
+
+      resident.update!(contact_name: "Maria R., charge nurse", contact_phone: "(212) 555-0142")
+      get resident_care_concern_path(resident, concern)
+      expect(response.body).to include("Not sure whom to ask?", "Maria R., charge nurse", "tel:2125550142")
+    end
+
     it "asks a family of one to invite another relative" do
       solo = create_resident(name: "Robert Lee")
       solo_concern = create_concern(solo, opened_by: david)

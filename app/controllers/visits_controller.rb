@@ -26,6 +26,8 @@ class VisitsController < ApplicationController
 
     # Saving the visit also saves its rechecks, so both are kept or neither is.
     if @visit.save
+      UsageEvent.record("visit_logged")
+      UsageEvent.record("recheck_recorded", count: @visit.rechecks.size)
       redirect_to resident_visit_path(@resident, @visit), notice: saved_message
     else
       load_checks

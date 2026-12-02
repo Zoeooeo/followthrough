@@ -23,6 +23,7 @@ Feature: Bring a one-page brief to the care plan meeting
     And I press "Update"
     Then I should see "Period: November 1, 2026 to November 30, 2026"
     And the brief should show 2 reported fixed, 1 verified, and 1 not seen fixed
+    And I should see "Of 2 fixes staff reported, the family verified 1."
     And I should see "1 not verified"
     And I should not see "Call button out of reach"
 

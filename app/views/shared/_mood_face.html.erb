@@ -1,0 +1,7 @@
+<% fill = { "good" => "#bfe3c8", "okay" => "#ffe08a" }.fetch(mood, "#f8cfc8") %>
+<svg width="<%= size %>" height="<%= size %>" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="<%= fill %>" stroke="#2e4372" stroke-width="2.8"/><circle cx="18" cy="21" r="2.6" fill="#2e4372"/><circle cx="30" cy="21" r="2.6" fill="#2e4372"/>
+  <% if mood == "good" %><path d="M16 28q8 7 16 0" fill="none" stroke="#2e4372" stroke-width="2.8" stroke-linecap="round"/>
+  <% elsif mood == "okay" %><path d="M17 29h14" stroke="#2e4372" stroke-width="2.8" stroke-linecap="round"/>
+  <% else %><path d="M16 32q8-7 16 0" fill="none" stroke="#2e4372" stroke-width="2.8" stroke-linecap="round"/>
+  <% end %>
+</svg>

@@ -10,6 +10,17 @@ class Resident < ApplicationRecord
 
   validates :name, presence: true
   validates :invite_code, presence: true, uniqueness: true
+  validates :contact_phone, format: { with: /\A[\d+()\-.\s]+\z/, message: "can only use numbers, spaces and + - ( )" },
+                            length: { maximum: 30 }, allow_blank: true
+
+  def contact?
+    contact_name.present? || contact_phone.present?
+  end
+
+  # A phone number a phone can dial from a link, for example "tel:+12125550142".
+  def contact_phone_link
+    "tel:#{contact_phone.gsub(/[^\d+]/, '')}"
+  end
 
   def member?(user)
     user.present? && memberships.exists?(user_id: user.id)

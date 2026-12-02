@@ -22,15 +22,15 @@
 <p id="brief-period"><strong>Period:</strong> <%= short_date(@brief.from) %> to <%= short_date(@brief.to) %></p>
 
 <div class="tiles">
-  <div class="tile staff" id="staff-reported-count">
+  <div class="tile-stat staff" id="staff-reported-count">
     <span class="tile-label">Staff reported fixed</span>
     <span class="tile-number"><%= @brief.staff_reported_fixed_count %></span>
   </div>
-  <div class="tile family" id="family-verified-count">
+  <div class="tile-stat family" id="family-verified-count">
     <span class="tile-label">Family verified</span>
     <span class="tile-number"><%= @brief.family_verified_count %></span>
   </div>
-  <div class="tile gap" id="not-seen-fixed-count">
+  <div class="tile-stat gap" id="not-seen-fixed-count">
     <span class="tile-label">Not seen fixed</span>
     <span class="tile-number"><%= @brief.not_seen_fixed_count %></span>
     <% if @brief.gap_breakdown.any? %>
@@ -38,6 +38,22 @@
     <% end %>
   </div>
 </div>
+
+<% reported = @brief.staff_reported_fixed_count %>
+<% if reported.positive? %>
+  <%# The product's main point in one picture: how many reported fixes the family actually saw. %>
+  <figure id="brief-chart" class="brief-chart">
+    <% [["Staff reported fixed", reported, "staff"], ["Family verified", @brief.family_verified_count, "family"],
+        ["Not seen fixed", @brief.not_seen_fixed_count, "gap"]].each do |label, count, kind| %>
+      <div class="bar-row">
+        <span><%= label %></span>
+        <span class="bar-track"><span class="bar <%= kind %>" style="display: block; width: <%= [[count * 100 / reported, 100].min, 4].max %>%"></span></span>
+        <strong><%= count %></strong>
+      </div>
+    <% end %>
+    <figcaption>Of <%= pluralize(reported, "fix") %> staff reported, the family verified <%= @brief.family_verified_count %>.</figcaption>
+  </figure>
+<% end %>
 
 <h2>Staff said vs. family saw</h2>
 <% if @brief.rows.any? %>

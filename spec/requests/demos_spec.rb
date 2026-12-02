@@ -8,7 +8,8 @@ RSpec.describe "Try a demo family", type: :request do
 
   it "is offered on the sign in page" do
     get sign_in_path
-    expect(response.body).to include("Just looking?", "Try a demo family")
+    expect(response.body).to include("Just looking?", "Try a demo family",
+                                     "Amy and David visiting their mother Linda", "/favicon.svg")
   end
 
   it "signs the visitor in as a guest with their own sample family" do

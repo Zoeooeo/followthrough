@@ -44,6 +44,24 @@ RSpec.describe DemoFamily, type: :model do
     end
   end
 
+  describe ".reset_shared_story!" do
+    it "puts the shared demo accounts back to the starting story without touching other families" do
+      expect { Rails.application.load_seed }.to output.to_stdout
+      cup = CareConcern.find_by!(title: "Water cup out of reach")
+      record_recheck(cup, result: "verified", checked_by: User.find_by!(email: "amy@example.com"))
+      guest = DemoFamily.create!
+      other = create_resident(name: "Robert Lee")
+
+      expect { DemoFamily.reset_shared_story! }.to output(/Seeded/).to_stdout
+
+      shared = Resident.joins(:members).find_by!(name: "Linda Chen", demo: false, users: { email: "david@example.com" })
+      expect(shared.care_concerns.find_by!(title: "Water cup out of reach")).to be_status_reported_fixed
+      expect(shared.care_concerns.count).to eq(4)
+      expect(Resident.exists?(other.id)).to be(true)
+      expect(guest.residents.sole).to be_persisted
+    end
+  end
+
   describe ".clean_up" do
     it "deletes only demo accounts older than a day and says how many" do
       old_guest = travel_to(2.days.ago) { DemoFamily.create! }

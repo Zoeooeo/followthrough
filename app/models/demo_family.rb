@@ -11,7 +11,8 @@ class DemoFamily
       david = demo_user("David")
       grace = demo_user("Grace")
 
-      linda = Resident.create!(name: "Linda Chen", facility: "Greenview Nursing Home", room: "214", demo: true)
+      linda = Resident.create!(name: "Linda Chen", facility: "Greenview Nursing Home", room: "214", demo: true,
+                               contact_name: "Maria R., charge nurse", contact_phone: "(212) 555-0142")
       linda.memberships.create!(user: david, role: "organizer")
       linda.memberships.create!(user: guest, role: "relative")
       linda.memberships.create!(user: grace, role: "relative")
@@ -69,6 +70,15 @@ class DemoFamily
     linda.care_concerns.create!(
       title: "Room too cold at night", fixed_goal: "Window closed, cardigan on, extra blanket within reach", opened_by: amy
     )
+  end
+
+  # Puts the shared demo accounts (david@, amy@, grace@example.com) back to the starting story,
+  # for example before recording the demo video. Run it with `bin/rails demo:reset_story`.
+  def self.reset_shared_story!
+    Resident.where(name: "Linda Chen", demo: false)
+            .where(id: Membership.joins(:user).where(users: { email: "david@example.com" }).select(:resident_id))
+            .destroy_all
+    Rails.application.load_seed
   end
 
   # Deletes a guest's demo family, including any profile they made, and the made-up relatives in it.

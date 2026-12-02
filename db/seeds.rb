@@ -17,6 +17,8 @@ grace = demo_user.call("Grace", "grace@example.com")
 linda = Resident.find_or_create_by!(name: "Linda Chen", demo: false) do |r|
   r.facility = "Greenview Nursing Home"
   r.room = "214"
+  r.contact_name = "Maria R., charge nurse"
+  r.contact_phone = "(212) 555-0142"
 end
 
 { david => "organizer", amy => "relative", grace => "relative" }.each do |user, role|

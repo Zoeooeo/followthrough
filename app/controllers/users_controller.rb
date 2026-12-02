@@ -10,6 +10,7 @@ class UsersController < ApplicationController
     @user = User.new(user_params)
 
     if @user.save
+      UsageEvent.record("signed_up")
       return_to = sign_in(@user)
       redirect_to return_to || root_path, notice: "Welcome to FollowThrough, #{@user.name}."
     else

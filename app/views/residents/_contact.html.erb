@@ -1,0 +1,10 @@
+<%# The family's contact at the facility, with a phone link that dials on a phone. %>
+<span class="mood">
+  <%= render "shared/staff_avatar" %>
+  <span>
+    <% if resident.contact_name.present? %><strong><%= resident.contact_name %></strong><% end %>
+    <% if resident.contact_phone.present? %>
+      <%= link_to resident.contact_phone, resident.contact_phone_link %>
+    <% end %>
+  </span>
+</span>

@@ -9,16 +9,19 @@
     <ul class="list">
       <% @my_rechecks.each do |concern| %>
         <li id="<%= dom_id(concern, :my_recheck) %>">
-          <span>
-            <strong><%= concern.title %></strong><br>
-            <span class="muted"><%= concern.resident.name %> · opened by <%= concern.opened_by.name %></span>
+          <span class="row-main">
+            <%= concern_tile(concern) %>
+            <span>
+              <strong><%= concern.title %></strong><br>
+              <span class="muted"><%= concern.resident.name %> · opened by <%= concern.opened_by.name %></span>
+            </span>
           </span>
           <%= link_to "Log a visit", new_resident_visit_path(concern.resident, anchor: dom_id(concern, :check)), class: "button" %>
         </li>
       <% end %>
     </ul>
   <% else %>
-    <p>No rechecks assigned to you right now.</p>
+    <%= empty_state "No rechecks assigned to you right now.", art: "quiet" %>
   <% end %>
 </section>
 
@@ -28,13 +31,16 @@
     <ul class="list">
       <% @open_concerns.each do |concern| %>
         <li id="<%= dom_id(concern) %>">
-          <span>
-            <%= link_to concern.title, resident_care_concern_path(concern.resident, concern) %><br>
-            <span class="muted">
-              <%= concern.resident.name %>
-              <% if concern.status_reported_fixed? && concern.assigned_to %>
-                · Recheck: <%= concern.assigned_to == current_user ? "You" : concern.assigned_to.name %>
-              <% end %>
+          <span class="row-main">
+            <%= concern_tile(concern) %>
+            <span>
+              <%= link_to concern.title, resident_care_concern_path(concern.resident, concern) %><br>
+              <span class="muted">
+                <%= concern.resident.name %>
+                <% if concern.status_reported_fixed? && concern.assigned_to %>
+                  · Recheck: <%= concern.assigned_to == current_user ? "You" : concern.assigned_to.name %>
+                <% end %>
+              </span>
             </span>
           </span>
           <%= status_badge(concern) %>
@@ -42,7 +48,7 @@
       <% end %>
     </ul>
   <% else %>
-    <p>No open concerns.</p>
+    <%= empty_state "No open concerns.", art: "quiet" %>
   <% end %>
 </section>
 
@@ -52,7 +58,10 @@
     <ul class="list">
       <% @residents.each do |resident| %>
         <li id="<%= dom_id(resident) %>">
-          <span><%= link_to resident.name, resident_path(resident) %></span>
+          <span class="row-main">
+            <span class="avatars"><% resident.members.each do |member| %><%= avatar(member, size: 36) %><% end %></span>
+            <%= link_to resident.name, resident_path(resident) %>
+          </span>
           <% if resident.location.present? %>
             <span class="muted">Lives at <%= resident.location %></span>
           <% end %>

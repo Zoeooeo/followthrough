@@ -2,11 +2,11 @@
 
 <p><%= link_to "Back to #{@resident.name}", resident_path(@resident) %></p>
 <h1>Visit on <%= short_date(@visit.visited_on) %></h1>
-<p class="muted">Visited by <%= @visit.user.name %></p>
+<p class="people"><%= avatar(@visit.user) %><span class="muted">Visited by <%= @visit.user.name %></span></p>
 
-<dl>
+<dl class="details">
   <dt>How <%= @resident.name %> was</dt>
-  <dd id="visit-mood"><%= @visit.mood_label %></dd>
+  <dd id="visit-mood"><span class="mood"><%= mood_face(@visit.mood) %><%= @visit.mood_label %></span></dd>
   <dt>Signals noticed</dt>
   <dd id="visit-signals">
     <% if @visit.signal_items.any? %>
@@ -28,9 +28,12 @@
     <ul class="list">
       <% rechecks.each do |recheck| %>
         <li id="<%= dom_id(recheck) %>">
-          <span>
+          <span class="row-main">
+            <%= concern_tile(recheck.care_concern) %>
+            <span>
             <%= link_to recheck.care_concern.title, resident_care_concern_path(@resident, recheck.care_concern) %><br>
             <span class="muted"><%= Recheck::CHOICES[recheck.result] %><%= ". #{recheck.note}" if recheck.note.present? %></span>
+            </span>
           </span>
         </li>
       <% end %>

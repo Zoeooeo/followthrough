@@ -84,3 +84,12 @@ Feature: Share a private family space
     And I am signed in as "Amy"
     When I go to the page for resident "Linda Chen"
     Then I should not see "Edit profile"
+
+  Scenario: The organizer adds who to talk to at the facility
+    Given I am signed in as "David"
+    And I am on the page for resident "Linda Chen"
+    When I follow "Add who to talk to at the facility"
+    And I fill in "Name and role" with "Maria R., charge nurse"
+    And I fill in "Phone" with "(212) 555-0142"
+    And I press "Save changes"
+    Then I should see "Talk to Maria R., charge nurse"

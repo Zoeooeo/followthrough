@@ -16,5 +16,18 @@
     <%= form.text_field :room %>
   </div>
 
+  <fieldset class="field">
+    <legend><strong>Who to talk to at the facility</strong></legend>
+    <p class="hint">Optional. Whoever records what staff said will know whom to ask.</p>
+    <div class="field">
+      <%= form.label :contact_name, "Name and role" %>
+      <%= form.text_field :contact_name, placeholder: "e.g. Maria R., charge nurse on the second floor" %>
+    </div>
+    <div class="field">
+      <%= form.label :contact_phone, "Phone" %>
+      <%= form.telephone_field :contact_phone, placeholder: "e.g. (212) 555-0142" %>
+    </div>
+  </fieldset>
+
   <%= form.submit submit_label %>
 <% end %>

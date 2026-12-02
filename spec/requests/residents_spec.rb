@@ -72,6 +72,38 @@ RSpec.describe "Residents", type: :request do
       expect(resident.reload.name).to eq("Linda Chen")
     end
 
+    it "lets the organizer add who to talk to at the facility" do
+      sign_in_as(david)
+
+      patch resident_path(resident), params: { resident: { contact_name: "Maria R., charge nurse", contact_phone: "(212) 555-0142" } }
+      follow_redirect!
+
+      expect(response.body).to include("Talk to", "Maria R., charge nurse", 'href="tel:2125550142"')
+      expect(response.body).not_to include("Add who to talk to at the facility")
+    end
+
+    it "rejects a phone number with letters" do
+      sign_in_as(david)
+
+      patch resident_path(resident), params: { resident: { contact_phone: "call the desk" } }
+
+      expect(response).to have_http_status(422)
+      expect(response.body).to include("Contact phone can only use numbers, spaces and + - ( )")
+    end
+
+    it "asks only the organizer to add a contact when there is none" do
+      sign_in_as(david)
+      get resident_path(resident)
+      expect(response.body).to include("Add who to talk to at the facility")
+
+      amy = user_named("Amy")
+      add_member(resident, amy)
+      delete sign_out_path
+      sign_in_as(amy)
+      get resident_path(resident)
+      expect(response.body).not_to include("Add who to talk to at the facility", "Talk to")
+    end
+
     it "does not let a relative edit the profile" do
       amy = user_named("Amy")
       add_member(resident, amy)

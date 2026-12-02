@@ -19,6 +19,7 @@ RSpec.describe "db/seeds.rb" do
 
     expect(linda.members.map(&:email)).to contain_exactly("david@example.com", "amy@example.com", "grace@example.com")
     expect(linda.organizer?(david)).to be(true)
+    expect(linda.contact_name).to eq("Maria R., charge nurse")
     expect(amy.authenticate("password123")).to eq(amy)
     expect(linda.signal_items.count).to eq(2)
     expect(linda.visits.count).to eq(1)

@@ -51,6 +51,6 @@ class ResidentsController < ApplicationController
   end
 
   def resident_params
-    params.require(:resident).permit(:name, :facility, :room)
+    params.require(:resident).permit(:name, :facility, :room, :contact_name, :contact_phone)
   end
 end

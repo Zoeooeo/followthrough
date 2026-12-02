@@ -32,7 +32,7 @@ Iteration 1 built the core workflow. Iteration 2 adds accounts, the shared famil
 | Feature | What a user can do | User stories |
 | --- | --- | --- |
 | Accounts | Sign up, sign in and out. Every page needs an account. | [6_accounts](features/6_accounts.feature) |
-| Family space | Create a profile and become its organizer. Invite relatives with a code. Only members can see the profile. The organizer can update the facility and room and remove a relative's access, which opens their waiting rechecks to the rest of the family. | [1_family_profile](features/1_family_profile.feature), [7_family_space](features/7_family_space.feature) |
+| Family space | Create a profile and become its organizer. Invite relatives with a code. Only members can see the profile. The organizer can update the facility, the room and who to talk to at the facility (shown on the profile and next to the staff response form, with a phone link), and remove a relative's access, which opens their waiting rechecks to the rest of the family. | [1_family_profile](features/1_family_profile.feature), [7_family_space](features/7_family_space.feature) |
 | Signal Card | Add, edit, remove and search signals. Each one shows who last updated it. | [2_signal_card](features/2_signal_card.feature) |
 | Demo family | **Try a demo family** on the sign in page signs a visitor in as a guest with a private copy of the sample family. Leaving or signing out deletes it. Guests can't join real families and real users can't join demo ones. | [11_demo](features/11_demo.feature) |
 | Visit log | The one thing a visitor does. Record how the resident seemed, which signals you noticed, and notes, and check any fixes staff reported on the same form. Open a concern from a visit. | [10_visit_log](features/10_visit_log.feature) |
@@ -181,11 +181,27 @@ heroku run bin/rails db:seed -a YOUR-APP-NAME                   # Heroku, after 
 
 **Within iteration 2.** Later changes, such as linking each recheck to the visit it was recorded on and marking demo families, only add columns. Existing data is kept. Run `bin/rails db:migrate` locally. On Heroku the release step runs the migrations during `git push heroku main`.
 
+## Demo Day
+
+The Demo Day version lives on the `demo-iteration` branch and runs on its own Heroku app, so the iteration 2 submission stays as it was graded.
+
+- **New look.** The proposal-video blue drawn as stickers: navy outlines with a hard shadow, Nunito headings and one marigold colour for the main action. Original illustrations throughout: a family visit on the sign in page, the resident's room on her page, an icon for each kind of concern and signal (picked from its words, for example "cup" or "glasses"), an illustrated avatar for each relative and a dashed one for staff, faces for how she seemed on a visit, a progress path with three illustrated stops, and drawings for empty lists. Status colours keep their meaning (dashed orange for staff, solid green for family).
+- **Gap chart.** The meeting brief draws staff reported fixes, family verified fixes and fixes not seen as bars, with a one-line summary such as "Of 2 fixes staff reported, the family verified 1."
+- **Same starting point for every take.** `bin/rails demo:reset_story` puts the shared demo accounts back to the starting story before recording.
+- **Usage curves.** The app counts demos started, sign ups, concerns opened, visits logged and rechecks recorded, with no personal details. `bin/rails usage:report` prints the daily counts as CSV.
+
+```bash
+git push demo-heroku demo-iteration:main                                   # deploy the Demo Day branch
+heroku run bin/rails demo:reset_story -a followthrough-demo                # before recording
+heroku run bin/rails usage:report -a followthrough-demo > usage.csv        # usage curves for the deck
+```
+
 ## Project structure
 
 ```
 app/models/          User, Membership, Resident, SignalItem, Visit, CareConcern, StaffResponse, Recheck, MeetingBrief,
-                     DemoFamily (builds and deletes each guest's sample family)
+                     DemoFamily (builds and deletes each guest's sample family),
+                     UsageEvent and UsageReport (daily usage counts for Demo Day)
 app/controllers/     Resource controllers. Family records are nested under /residents/:resident_id
                      and only load for members of that family.
 app/views/           Server-rendered pages, no JavaScript required
@@ -193,7 +209,8 @@ db/migrate/          Table definitions
 features/            Cucumber user stories and step definitions
 spec/models/         Validation, permission and status-rule tests
 spec/requests/       HTTP request tests, including sign-in and family access
-lib/tasks/demo.rake  bin/rails demo:clean_up deletes demo families older than a day
+lib/tasks/demo.rake  demo:clean_up deletes old demo families, demo:reset_story restores the shared demo
+lib/tasks/usage.rake usage:report prints daily usage counts as CSV
 ```
 
 ## References

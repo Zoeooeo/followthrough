@@ -21,6 +21,7 @@ class CareConcernsController < ApplicationController
     @care_concern.opened_by = current_user
 
     if @care_concern.save
+      UsageEvent.record("concern_opened")
       redirect_to resident_care_concern_path(@resident, @care_concern), notice: "Concern opened."
     else
       render :new, status: :unprocessable_entity

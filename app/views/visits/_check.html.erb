@@ -1,7 +1,8 @@
 <%# One reported fix on the visit form. A blank choice means the relative didn't check it this time. %>
 <% choice = @recheck_choices.fetch(concern.id, {}) %>
 <fieldset class="field check" id="<%= dom_id(concern, :check) %>">
-  <legend>
+  <legend style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+    <%= concern_tile(concern) %>
     <strong><%= link_to concern.title, resident_care_concern_path(@resident, concern) %></strong>
     <%= status_badge(concern) %>
     <% if concern.status_reported_fixed? && concern.assigned_to == current_user %>

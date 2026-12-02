@@ -16,6 +16,8 @@ en:
         name: "Name"
         facility: "Care facility"
         room: "Room"
+        contact_name: "Contact name and role"
+        contact_phone: "Contact phone"
       signal_item:
         need: "Need"
         shows_by: "Shows it by"

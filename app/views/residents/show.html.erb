@@ -1,10 +1,24 @@
 <% content_for :title, @resident.name %>
 
 <p><%= link_to "Back to home", root_path %></p>
-<h1><%= @resident.name %></h1>
-<% if @resident.location.present? %>
-  <p class="muted">Lives at <%= @resident.location %></p>
-<% end %>
+<section class="banner sticker">
+  <div>
+    <h1><%= @resident.name %></h1>
+    <% if @resident.location.present? %>
+      <p class="muted" style="margin: 0">Lives at <%= @resident.location %></p>
+    <% end %>
+    <% members = @resident.members.order(:name) %>
+    <p class="people">
+      <span class="avatars"><% members.each do |member| %><%= avatar(member) %><% end %></span>
+      <span class="muted"><%= members.map { |member| member == current_user ? "you" : member.name }.to_sentence %></span>
+    </p>
+    <div id="facility-contact" class="people">
+      <% if @resident.contact? %>
+        <span class="muted">Talk to</span> <%= render "residents/contact", resident: @resident %>
+      <% elsif @resident.organizer?(current_user) %>
+        <%= link_to "Add who to talk to at the facility", edit_resident_path(@resident) %>
+      <% end %>
+    </div>
 
 <nav class="subnav" aria-label="<%= @resident.name %>">
   <%= link_to "Log a visit", new_resident_visit_path(@resident) %>
@@ -15,6 +29,9 @@
     <%= link_to "Edit profile", edit_resident_path(@resident) %>
   <% end %>
 </nav>
+  </div>
+  <%= render "shared/room_illustration", resident: @resident %>
+</section>
 
 <section id="rechecks-due" class="panel">
   <h2 style="margin-top: 0">Rechecks due</h2>
@@ -22,7 +39,9 @@
     <ul class="list">
       <% @rechecks_due.each do |concern| %>
         <li id="<%= dom_id(concern, :recheck) %>">
-          <span>
+          <span class="row-main">
+            <%= concern_tile(concern) %>
+            <span>
             <%= link_to concern.title, resident_care_concern_path(@resident, concern) %><br>
             <span class="muted">
               Staff say it's fixed.
@@ -32,13 +51,14 @@
                 Anyone except <%= concern.opened_by.name %> can check it.
               <% end %>
             </span>
+            </span>
           </span>
           <%= status_badge(concern) %>
         </li>
       <% end %>
     </ul>
   <% else %>
-    <p>No rechecks due right now.</p>
+    <%= empty_state "No rechecks due right now.", art: "quiet" %>
   <% end %>
 </section>
 
@@ -48,13 +68,13 @@
     <ul class="list">
       <% @open_concerns.each do |concern| %>
         <li id="<%= dom_id(concern) %>">
-          <%= link_to concern.title, resident_care_concern_path(@resident, concern) %>
+          <span class="row-main"><%= concern_tile(concern) %><%= link_to concern.title, resident_care_concern_path(@resident, concern) %></span>
           <%= status_badge(concern) %>
         </li>
       <% end %>
     </ul>
   <% else %>
-    <p>No open concerns.</p>
+    <%= empty_state "No open concerns.", art: "quiet" %>
   <% end %>
   <div class="actions">
     <%= link_to "Open a concern", new_resident_care_concern_path(@resident), class: "button" %>
@@ -67,17 +87,20 @@
     <ul class="list">
       <% @recent_visits.each do |visit| %>
         <li id="<%= dom_id(visit) %>">
-          <span>
-            <%= link_to short_date(visit.visited_on), resident_visit_path(@resident, visit) %>
-            <span class="muted">· <%= visit.user.name %></span>
+          <span class="row-main">
+            <%= avatar(visit.user, size: 36) %>
+            <span>
+              <%= link_to short_date(visit.visited_on), resident_visit_path(@resident, visit) %>
+              <span class="muted">· <%= visit.user.name %></span>
+            </span>
           </span>
-          <span><%= visit.mood_label %></span>
+          <span class="mood"><%= mood_face(visit.mood) %><%= visit.mood_label %></span>
         </li>
       <% end %>
     </ul>
     <p><%= link_to "All visits", resident_visits_path(@resident) %></p>
   <% else %>
-    <p>No visits logged yet.</p>
+    <%= empty_state "No visits logged yet.", art: "door" %>
   <% end %>
 </section>
 
@@ -99,7 +122,7 @@
   <% if @signal_items.any? %>
     <% @signal_items.each do |signal| %>
       <div class="card" id="<%= dom_id(signal) %>">
-        <h3><%= signal.need %></h3>
+        <div class="card-head"><%= signal_tile(signal) %><h3><%= signal.need %></h3></div>
         <p class="label">Shows it by</p>
         <p style="margin: 0"><%= signal.shows_by %></p>
         <p class="label">Check for</p>
@@ -120,7 +143,7 @@
   <% elsif @query.present? %>
     <p>No signals match "<%= @query %>".</p>
   <% else %>
-    <p>No signals yet. Add how she shows thirst, pain or distress.</p>
+    <%= empty_state "No signals yet. Add how she shows thirst, pain or distress." %>
   <% end %>
 
   <p><%= link_to "Add a signal", new_resident_signal_item_path(@resident), class: "button" %></p>

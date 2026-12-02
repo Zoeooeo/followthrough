@@ -18,7 +18,8 @@ RSpec.describe "Meeting brief", type: :request do
     expect(response).to have_http_status(:ok)
     expect(response.body).to include(
       "November 1, 2026 to November 30, 2026", "Staff reported fixed", "Family verified", "Not seen fixed",
-      "1 not verified", "We moved the bed table", "Amy: Not verified. Cup on the windowsill", "Print or save as PDF"
+      "1 not verified", "We moved the bed table", "Amy: Not verified. Cup on the windowsill", "Print or save as PDF",
+      "Of 1 fix staff reported, the family verified 0."
     )
   end
 
@@ -32,6 +33,7 @@ RSpec.describe "Meeting brief", type: :request do
   it "says when the period has no activity" do
     get resident_brief_path(resident, from: "2025-01-01", to: "2025-01-31")
     expect(response.body).to include("No staff responses or rechecks in this period.")
+    expect(response.body).not_to include('id="brief-chart"')
   end
 
   it "is hidden from people outside the family" do
