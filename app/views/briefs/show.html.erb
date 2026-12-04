@@ -1,7 +1,7 @@
 <% content_for :title, "Meeting brief" %>
 
 <p class="no-print"><%= link_to "Back to #{@resident.name}", resident_path(@resident) %></p>
-<%# The brief sits on one white sheet so it reads as the document the family brings to the meeting. %>
+<%# The brief sits on two white sheets: the summary first, then what staff said next to what the family saw. %>
 <article class="brief-sheet">
 <p class="brief-sheet-title">FollowThrough · Care plan meeting brief</p>
 <h1><%= @resident.name %></h1>
@@ -56,7 +56,9 @@
     <figcaption>Of <%= pluralize(reported, "fix") %> staff reported, the family verified <%= @brief.family_verified_count %>.</figcaption>
   </figure>
 <% end %>
+</article>
 
+<article class="brief-sheet">
 <h2>Staff said vs. family saw</h2>
 <% if @brief.rows.any? %>
   <table>
@@ -88,8 +90,9 @@
   <p>No staff responses or rechecks in this period.</p>
 <% end %>
 
-<p class="no-print" style="margin-top: 20px">
+<p class="muted brief-sheet-footer">Family observations, not medical judgment. Prepared by <%= current_user.name %> on <%= short_date(Date.current) %>.</p>
+</article>
+
+<p class="no-print">
   <button type="button" onclick="window.print()">Print or save as PDF</button>
 </p>
-<p class="muted">Family observations, not medical judgment. Prepared by <%= current_user.name %> on <%= short_date(Date.current) %>.</p>
-</article>

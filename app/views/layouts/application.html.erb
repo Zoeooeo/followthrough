@@ -219,12 +219,16 @@
       .tile-stat.gap { border-color: var(--red); color: var(--red); background: #fdeeee; }
       .inline-fields { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
       .inline-fields .field { margin: 0; }
-      /* The brief is one white sheet. Boxes inside it lose their sticker shadow so the sheet stays the one raised layer. */
+      /* The brief is two white sheets. Boxes inside them lose their sticker shadow so each sheet stays the one raised layer. */
       .brief-sheet { background: #fff; border: 3px solid var(--navy); border-radius: 28px; box-shadow: var(--sticker);
                      padding: 22px 34px 26px; margin: 10px 0 24px; }
       .brief-sheet-title { margin: 0 0 10px; padding-bottom: 10px; border-bottom: 2px dashed var(--sky);
                            color: var(--muted); font-weight: 800; }
-      .brief-sheet figure.brief-chart, .brief-sheet table { box-shadow: none; border: 2px solid var(--sky); }
+      .brief-sheet figure.brief-chart { box-shadow: none; border: 2px solid var(--sky); }
+      .brief-sheet h2 { margin-top: 4px; }
+      .brief-sheet table { box-shadow: none; border: 0; border-radius: 0; }
+      .brief-sheet tbody tr:last-child td { border-bottom: 0; }
+      .brief-sheet-footer { margin: 16px 0 0; padding-top: 12px; border-top: 2px dashed var(--sky); }
       .brief-sheet figure.brief-chart { background: #f7faff; }
       @media (max-width: 640px) { .brief-sheet { padding: 16px 16px 20px; } }
       figure.brief-chart { margin: 8px 0 20px; padding: 16px 20px; }
@@ -255,7 +259,7 @@
         main { max-width: none; padding: 0; }
         .tile-stat .tile-number { font-size: 28pt; }
         .panel, .card, .list, table, figure.brief-chart, ol.progress, ol.timeline { box-shadow: none; }
-        .brief-sheet { border: 0; box-shadow: none; padding: 0; margin: 0; }
+        .brief-sheet { border: 0; box-shadow: none; padding: 0; margin: 0 0 18pt; }
         .tab-panel { display: block !important; }
         .tab-list { display: none; }
       }
