@@ -219,6 +219,14 @@
       .tile-stat.gap { border-color: var(--red); color: var(--red); background: #fdeeee; }
       .inline-fields { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
       .inline-fields .field { margin: 0; }
+      /* The brief is one white sheet. Boxes inside it lose their sticker shadow so the sheet stays the one raised layer. */
+      .brief-sheet { background: #fff; border: 3px solid var(--navy); border-radius: 28px; box-shadow: var(--sticker);
+                     padding: 22px 34px 26px; margin: 10px 0 24px; }
+      .brief-sheet-title { margin: 0 0 10px; padding-bottom: 10px; border-bottom: 2px dashed var(--sky);
+                           color: var(--muted); font-weight: 800; }
+      .brief-sheet figure.brief-chart, .brief-sheet table { box-shadow: none; border: 2px solid var(--sky); }
+      .brief-sheet figure.brief-chart { background: #f7faff; }
+      @media (max-width: 640px) { .brief-sheet { padding: 16px 16px 20px; } }
       figure.brief-chart { margin: 8px 0 20px; padding: 16px 20px; }
       figure.brief-chart .bar-row { display: grid; grid-template-columns: 170px minmax(0, 1fr) 40px; gap: 10px; align-items: center; margin: 8px 0; }
       figure.brief-chart .bar { height: 24px; border-radius: 999px; border: 2.5px solid var(--navy); }
@@ -247,6 +255,7 @@
         main { max-width: none; padding: 0; }
         .tile-stat .tile-number { font-size: 28pt; }
         .panel, .card, .list, table, figure.brief-chart, ol.progress, ol.timeline { box-shadow: none; }
+        .brief-sheet { border: 0; box-shadow: none; padding: 0; margin: 0; }
         .tab-panel { display: block !important; }
         .tab-list { display: none; }
       }
