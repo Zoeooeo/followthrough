@@ -228,6 +228,14 @@
       .brief-sheet h2 { margin-top: 4px; }
       .brief-sheet table { box-shadow: none; border: 0; border-radius: 0; }
       .brief-sheet tbody tr:last-child td { border-bottom: 0; }
+      /* Each entry in the brief table puts the date and person on a small line above what was said. */
+      .brief-table th:first-child { width: 18%; }
+      .brief-table th:last-child { width: 15%; }
+      .brief-table td { padding-top: 14px; padding-bottom: 14px; }
+      .brief-concern { font-weight: 700; color: var(--navy); }
+      .brief-entry + .brief-entry { margin-top: 12px; }
+      .brief-meta { display: block; font-size: 0.85em; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
+      .brief-text { display: block; line-height: 1.45; }
       .brief-sheet-footer { margin: 16px 0 0; padding-top: 12px; border-top: 2px dashed var(--sky); }
       .brief-sheet figure.brief-chart { background: #f7faff; }
       @media (max-width: 640px) { .brief-sheet { padding: 16px 16px 20px; } }

@@ -33,7 +33,8 @@ Feature: Bring a one-page brief to the care plan meeting
     And I fill in "To" with "2026-11-30"
     And I press "Update"
     Then the brief row for "Water cup out of reach" should show "We moved the bed table"
-    And the brief row for "Water cup out of reach" should show "Amy: Not verified"
+    And the brief row for "Water cup out of reach" should show "Amy"
+    And the brief row for "Water cup out of reach" should show "Not verified"
     And the brief row for "Glasses not cleaned" should show "Verified"
 
   Scenario: A period with nothing to report

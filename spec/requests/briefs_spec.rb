@@ -18,7 +18,7 @@ RSpec.describe "Meeting brief", type: :request do
     expect(response).to have_http_status(:ok)
     expect(response.body).to include(
       "November 1, 2026 to November 30, 2026", "Staff reported fixed", "Family verified", "Not seen fixed",
-      "1 not verified", "We moved the bed table", "Amy: Not verified. Cup on the windowsill", "Print or save as PDF",
+      "1 not verified", "We moved the bed table", "Not verified", "Cup on the windowsill", "Print or save as PDF",
       "Of 1 fix staff reported, the family verified 0.", 'class="brief-sheet"'
     )
   end
