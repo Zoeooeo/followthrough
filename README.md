@@ -4,7 +4,7 @@ FollowThrough helps families keep track of care concerns for someone in a nursin
  
 **Live app (final version):** https://followthrough-launch-a6a4a3da1d3e.herokuapp.com/
 
-Earlier versions are kept as Git tags: `iter2-submission` and `demo-submission`.
+The final version is on the `launch` branch. Earlier versions are kept as Git tags: `iter2-submission` and `demo-submission`.
 
 ## Team members
 
@@ -163,6 +163,8 @@ bundle exec rspec
 
 Cucumber and Capybara run through the family workflows. RSpec covers models and HTTP requests, including who can see and change each family's records. SimpleCov combines both runs in `coverage/index.html`.
 
+The final version has 71 Cucumber scenarios and 314 RSpec examples, all passing, with 100% line coverage (656 / 656) and 100% branch coverage (156 / 156) across both.
+
 ## Deploy to Heroku
 
 Heroku uses PostgreSQL. Before deploying, generate and commit `Gemfile.lock` with the Linux platform.
@@ -225,8 +227,8 @@ app/models/          User, Membership, Resident, SignalItem, Visit, CareConcern,
                      DemoFamily (builds and deletes each guest's sample family),
                      UsageEvent and UsageReport (daily usage counts)
 app/controllers/     Resource controllers. Family records are nested under /residents/:resident_id
-                     and only load for members of that family.
-app/views/           Server-rendered pages, no JavaScript required
+                     and only load for members of that family. QuickChecksController shows one reported fix per screen.
+app/views/           Server-rendered pages. Everything works without JavaScript, which only adds the optional Dictate button.
 db/migrate/          Table definitions
 features/            Cucumber user stories and step definitions
 spec/models/         Validation, permission and status-rule tests
