@@ -38,7 +38,7 @@ class VisitsController < ApplicationController
   private
 
   def visit_params
-    params.require(:visit).permit(:visited_on, :mood, :notes)
+    params.require(:visit).permit(:visited_on, :mood, :notes, :resident_words)
   end
 
   def signal_item_ids

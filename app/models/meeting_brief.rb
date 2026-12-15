@@ -62,6 +62,12 @@ class MeetingBrief
                  .transform_values(&:size)
   end
 
+  # What the resident said during visits in the period, so their own voice is in the meeting too.
+  def resident_quotes
+    resident.visits.where(visited_on: from..to).where.not(resident_words: [nil, ""])
+            .includes(:user).order(:visited_on, :created_at)
+  end
+
   private
 
   def reported_rows

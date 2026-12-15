@@ -19,6 +19,10 @@
     <dt>What they saw</dt>
     <dd id="visit-notes" style="white-space: pre-line"><%= @visit.notes %></dd>
   <% end %>
+  <% if @visit.resident_words.present? %>
+    <dt>What <%= @resident.name %> said</dt>
+    <dd id="visit-resident-words" style="white-space: pre-line">“<%= @visit.resident_words %>”</dd>
+  <% end %>
 </dl>
 
 <% rechecks = @visit.rechecks.includes(:care_concern).order(:created_at) %>

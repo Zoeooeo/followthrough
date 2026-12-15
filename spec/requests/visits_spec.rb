@@ -161,6 +161,14 @@ RSpec.describe "Visits", type: :request do
       expect(response.body).to include("Visit saved.", "Okay", "Thirst", "Ate most of lunch")
     end
 
+    it "keeps what the resident said in their own words" do
+      post resident_visits_path(resident), params: { visit: params[:visit].merge(resident_words: "My mouth is so dry") }
+
+      expect(Visit.last.resident_words).to eq("My mouth is so dry")
+      follow_redirect!
+      expect(response.body).to include("What Linda Chen said", "My mouth is so dry")
+    end
+
     it "ignores signals from another family's Signal Card" do
       other_signal = create_signal(create_resident(name: "Robert Lee"), need: "Pain")
 

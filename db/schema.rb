@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_02_000001) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_15_000001) do
   create_table "care_concerns", force: :cascade do |t|
     t.integer "resident_id", null: false
     t.integer "signal_item_id"
@@ -124,6 +124,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_02_000001) do
     t.text "notes"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.text "resident_words"
     t.index ["resident_id"], name: "index_visits_on_resident_id"
     t.index ["user_id"], name: "index_visits_on_user_id"
   end

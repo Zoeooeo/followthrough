@@ -36,7 +36,8 @@ class DemoFamily
 
     visit = linda.visits.create!(
       user: david, visited_on: Date.current - 4, mood: "okay", signal_items: [thirst],
-      notes: "Lips were dry. Her water cup was across the room on the windowsill."
+      notes: "Lips were dry. Her water cup was across the room on the windowsill.",
+      resident_words: "My mouth is so dry, and I can't reach my cup without getting up."
     )
 
     cup = linda.care_concerns.create!(

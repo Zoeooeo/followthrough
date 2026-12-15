@@ -1,5 +1,5 @@
 # One relative's visit: how the resident seemed, which signals they noticed, notes,
-# and any reported fixes they checked while they were there.
+# what the resident said in their own words, and any reported fixes they checked while they were there.
 class Visit < ApplicationRecord
   MOODS = %w[good okay not_good].freeze
 

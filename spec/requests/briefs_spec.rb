@@ -23,6 +23,14 @@ RSpec.describe "Meeting brief", type: :request do
     )
   end
 
+  it "includes what the resident said during visits in the period" do
+    create_visit(resident, user: amy, visited_on: Date.new(2026, 11, 4), resident_words: "My mouth is so dry")
+
+    get resident_brief_path(resident, from: "2026-11-01", to: "2026-11-30")
+
+    expect(response.body).to include("What Linda Chen said", "My mouth is so dry", "November 4, 2026 · written down by Amy")
+  end
+
   it "falls back to the last 30 days when the dates cannot be read" do
     travel_to(Time.zone.local(2026, 11, 30, 9)) do
       get resident_brief_path(resident, from: "not-a-date", to: "2026-13-45")

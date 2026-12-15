@@ -109,4 +109,17 @@ RSpec.describe MeetingBrief do
     report_fixed(other, said_on: Date.new(2026, 11, 2))
     expect(MeetingBrief.new(resident, **november).rows).to be_empty
   end
+
+  describe "the resident's own words" do
+    it "lists what the resident said during visits in the period, oldest first" do
+      create_visit(resident, visited_on: Date.new(2026, 11, 20), resident_words: "The room is cold at night")
+      create_visit(resident, visited_on: Date.new(2026, 11, 4), resident_words: "My mouth is dry")
+      create_visit(resident, visited_on: Date.new(2026, 11, 8), resident_words: "")
+      create_visit(resident, visited_on: Date.new(2026, 10, 30), resident_words: "Before the period")
+
+      quotes = MeetingBrief.new(resident, **november).resident_quotes
+
+      expect(quotes.map(&:resident_words)).to eq(["My mouth is dry", "The room is cold at night"])
+    end
+  end
 end

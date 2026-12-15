@@ -45,7 +45,8 @@ Iteration 1 built the core workflow. Iteration 2 adds accounts, the shared famil
 | Quick check | Check reported fixes one at a time, full screen, with **Yes, fixed**, **No, not fixed** and **Skip for now**. Each answer is saved right away as a recheck, and skipped fixes stay on the list. Offered from the home page and the resident page. | [13_quick_check](features/13_quick_check.feature) |
 | Guide and toolbar | A five-step guide for new users. A toolbar reaches every main page for the family on screen, and relatives in several families switch between them from it. | [12_guide_and_toolbar](features/12_guide_and_toolbar.feature) |
 | On a phone | The toolbar becomes a tab bar at the bottom of the screen, the meeting brief turns into one card per concern, and visit choices are large enough to tap. The app can be added to the home screen and opens without the browser bar. | [pwa_spec](spec/requests/pwa_spec.rb) |
-| Dictation | **Dictate** next to "What did you see?" turns speech into text in browsers that support speech recognition. Only the text is saved. | Browser feature, checked by hand on Chrome and Safari |
+| In their own words | An optional box on the visit form, labelled with the resident's name, for what the resident said about their day or how they feel. It shows on the visit and in its own section of the meeting brief, so the resident's voice is in the meeting too. | [10_visit_log](features/10_visit_log.feature), [9_meeting_brief](features/9_meeting_brief.feature) |
+| Dictation | **Dictate** next to "What did you see?" and the resident's own words turns speech into text in browsers that support speech recognition. Only the text is saved. | Browser feature, checked by hand on Chrome and Safari |
 
 ### How the core workflow fits together
 
@@ -101,7 +102,7 @@ Our instructor suggested watching families use FollowThrough on a phone, a more 
 
 - **Built for phones.** On a small screen the toolbar moves to the bottom like an app's tab bar, the meeting brief becomes one card per concern, and every choice on the visit form is a large card. Relatives can add FollowThrough to their home screen.
 - **Quick check.** Each reported fix gets its own screen: what staff said, what fixed looks like, the Signal Card checklist, and three large answers. Answering saves the recheck and moves to the next fix.
-- **Dictation.** Relatives can speak their visit notes instead of typing them. We keep the text only, since Heroku does not store uploaded files.
+- **Dictation and the resident's own words.** Relatives can speak their visit notes instead of typing them, and write down what the resident said in their own words. We keep the text only, which also avoids storing recordings of residents.
 
 ### UI sketches
 
@@ -134,7 +135,7 @@ See the rules in [CareConcern](app/models/care_concern.rb), [StaffResponse](app/
 
 - **Test with real families.** Ask families who take turns visiting a parent to use FollowThrough on their phones for several weeks, watch how they use it, and track completed rechecks, time to verify and recurring concerns.
 - **Reminders during a visit.** Reminding a relative when they arrive at the facility needs location in the background and push notifications, which browsers do not reliably allow. A native app could do this.
-- **Voice memos.** Keeping the audio as well as the transcript needs file storage outside Heroku, such as Amazon S3.
+- **Voice memos.** Keeping the audio as well as the transcript needs file storage outside Heroku, such as Amazon S3, and the resident's consent before anything they say is recorded.
 
 ## Run locally
 

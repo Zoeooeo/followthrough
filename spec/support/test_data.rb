@@ -52,9 +52,9 @@ module TestData
     recheck
   end
 
-  def create_visit(resident, user: nil, mood: "okay", visited_on: Date.current, notes: nil, signal_items: [])
+  def create_visit(resident, user: nil, mood: "okay", visited_on: Date.current, notes: nil, signal_items: [], **attrs)
     user ||= user_named("Amy")
     add_member(resident, user)
-    resident.visits.create!(user: user, mood: mood, visited_on: visited_on, notes: notes, signal_items: signal_items)
+    resident.visits.create!({ user: user, mood: mood, visited_on: visited_on, notes: notes, signal_items: signal_items }.merge(attrs))
   end
 end

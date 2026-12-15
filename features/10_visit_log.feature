@@ -59,3 +59,13 @@ Feature: Log a visit
   Scenario: A visit with nothing to check has no recheck section
     When I go to the new visit page for "Linda Chen"
     Then I should not see "Check fixes on this visit"
+
+  Scenario: Write down what the resident said in their own words
+    Given I am on the new visit page for "Linda Chen"
+    When I choose "Okay"
+    And I fill in "What Linda Chen said" with "My mouth is so dry today."
+    And I press "Save visit"
+    Then I should see "What Linda Chen said"
+    And I should see "My mouth is so dry today."
+    When I go to the meeting brief for "Linda Chen"
+    Then I should see "My mouth is so dry today."

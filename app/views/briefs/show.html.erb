@@ -97,6 +97,22 @@
   <p>No staff responses or rechecks in this period.</p>
 <% end %>
 
+<% quotes = @brief.resident_quotes %>
+<% if quotes.any? %>
+  <%# The resident's own words from visits in this period, next to what staff and family said. %>
+  <section id="resident-words" class="brief-quotes">
+    <h2>What <%= @resident.name %> said</h2>
+    <ul>
+      <% quotes.each do |visit| %>
+        <li>
+          <span class="brief-text">“<%= visit.resident_words %>”</span>
+          <span class="brief-meta"><%= short_date(visit.visited_on) %> · written down by <%= visit.user.name %></span>
+        </li>
+      <% end %>
+    </ul>
+  </section>
+<% end %>
+
 <p class="muted brief-sheet-footer">Family observations, not medical judgment. Prepared by <%= current_user.name %> on <%= short_date(Date.current) %>.</p>
 </article>
 
