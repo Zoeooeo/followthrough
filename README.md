@@ -2,7 +2,7 @@
 
 FollowThrough helps families keep track of care concerns for someone in a nursing home or assisted living facility. When staff say they've fixed a problem, the family records what they said and marks the concern **Reported fixed**. On the next visit, a different relative checks the fix and records what they saw as part of logging that visit. The concern becomes **Verified** only when a relative confirms the fix.
  
-**Live app (final version):** [LAUNCH APP URL]
+**Live app (final version):** https://followthrough-launch-a6a4a3da1d3e.herokuapp.com/
 
 Earlier submissions are kept as Git tags: `iter2-submission` (Iteration 2) and `demo-submission` (Project Demo).
 

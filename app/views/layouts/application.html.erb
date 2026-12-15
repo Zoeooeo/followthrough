@@ -304,6 +304,28 @@
       header.site .phone-guide { display: none; align-items: center; justify-content: center; width: 42px; height: 42px;
                                  border: 2.5px solid var(--navy); border-radius: 50%; color: var(--navy); text-decoration: none; font-weight: 900; }
       @media (max-width: 720px) {
+        /* Text and spacing one size down from the laptop layout, so a phone screen holds more */
+        body { font-size: 16px; }
+        main { padding: 16px 14px 32px; }
+        h1 { font-size: 28px; }
+        .banner h1 { font-size: 30px; }
+        .banner > div { padding: 18px 18px; }
+        h2 { font-size: 21px; margin: 24px 0 10px; }
+        .panel, .card { padding: 14px 16px; margin: 14px 0; }
+        .tile { width: 46px; height: 46px; border-radius: 14px; }
+        .tile.big { width: 72px; height: 72px; border-radius: 22px; }
+        .tile-stat .tile-number { font-size: 34px; }
+        .button, input[type=submit], button { min-height: 44px; padding: 6px 18px; }
+        input[type=text], input[type=date], input[type=email], input[type=password], textarea, select { padding: 9px 12px; }
+        .hint { font-size: 14px; }
+        .tab-list label { min-height: 42px; padding: 0 14px; }
+        header.site { flex-wrap: nowrap; }
+        header.site nav.account { flex-wrap: nowrap; gap: 8px; }
+        header.site nav.account .avatar { display: none; }
+        header.site .brand { font-size: 20px; }
+        header.site .brand svg { width: 32px; height: 32px; }
+        header.site nav.account button { min-height: 38px; padding: 2px 14px; }
+        dl.details { padding: 2px 16px; }
         body.signed-in { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
         header.site { padding: 10px 14px; }
         header.site .tagline { display: none; }
