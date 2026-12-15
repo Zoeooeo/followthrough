@@ -2,10 +2,17 @@
 <html lang="en">
   <head>
     <title><%= content_for?(:title) ? "#{yield(:title)} | FollowThrough" : "FollowThrough" %></title>
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
     <%= csrf_meta_tags %>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <%# Lets relatives add FollowThrough to their phone's home screen and open it like an app. %>
+    <%= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta name="theme-color" content="#2e4372">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="FollowThrough">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
@@ -260,6 +267,84 @@
         .toolbar-link { padding: 4px 10px; }
         .toolbar-link span { white-space: nowrap; }
       }
+      /* Log a visit: every choice is a large card that is easy to tap on a phone */
+      .visit-form .radio { display: flex; align-items: center; gap: 12px; min-height: 52px; margin: 8px 0; padding: 4px 14px;
+                           background: #fff; border: 2.5px solid var(--navy); border-radius: 16px; }
+      .visit-form .radio:has(input:checked) { background: var(--soft); box-shadow: 3px 3px 0 var(--navy); }
+      .visit-form .radio input[type=radio], .visit-form .radio input[type=checkbox] { width: 22px; height: 22px; margin: 0; flex: none; accent-color: var(--navy); }
+      .visit-form .radio label { flex: 1; margin: 0; padding: 10px 0; cursor: pointer; }
+      .visit-form .form-actions { position: sticky; bottom: 0; z-index: 5; margin-top: 18px; padding: 14px 0 10px;
+                                  background: linear-gradient(to bottom, rgba(220, 232, 245, 0), var(--paper) 35%); }
+
+      /* Dictate button next to the visit notes */
+      .label-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+      .label-row label { margin: 0; }
+      .dictate { gap: 6px; min-height: 40px; padding: 4px 14px; font-size: 16px; }
+      .dictate[hidden] { display: none; }
+      .dictate[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: #fff; }
+
+      /* Quick check: one reported fix per screen with large answers */
+      .quick-check { max-width: 560px; margin: 0 auto; }
+      .quick-check-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 12px; font-weight: 800; }
+      .quick-check-card { padding: 28px 24px; text-align: center; background: #fff; border: 3px solid var(--navy);
+                          border-radius: 28px; box-shadow: var(--sticker); }
+      .quick-check-card h1 { margin: 14px 0 8px; font-size: 32px; }
+      .quick-check-card h2 { margin: 22px 0 4px; font-size: 28px; }
+      .quick-check-claim { color: var(--muted); }
+      .quick-check-goal { margin: 0 0 10px; font-size: 22px; font-weight: 800; color: var(--navy); }
+      .quick-check-card .label { margin: 14px 0 4px; font-weight: 800; color: var(--muted); }
+      .quick-check-card .recheck-checklist { display: inline-block; margin: 0; text-align: left; }
+      .quick-check-answers { display: grid; gap: 12px; margin-top: 24px; }
+      .quick-check-answers form.button_to { display: block; }
+      .quick-check-answers button, .quick-check-answers .button { width: 100%; min-height: 64px; font-size: 22px; }
+      .quick-check-answers button.answer-yes { background: var(--green); color: #fff; }
+      .quick-check-answers button.answer-no { background: #fdeeee; color: var(--red); }
+
+      /* Phones: the toolbar becomes a tab bar at the bottom of the screen, like an app */
+      header.site .phone-guide { display: none; align-items: center; justify-content: center; width: 42px; height: 42px;
+                                 border: 2.5px solid var(--navy); border-radius: 50%; color: var(--navy); text-decoration: none; font-weight: 900; }
+      @media (max-width: 720px) {
+        body.signed-in { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+        header.site { padding: 10px 14px; }
+        header.site .tagline { display: none; }
+        header.site nav.account .muted { display: none; }
+        .toolbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; flex-wrap: nowrap; gap: 2px;
+                   padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); background: #fff; border-bottom: 0; border-top: 3px solid var(--navy); }
+        .toolbar > a, .toolbar > span { flex: 1 1 0; min-width: 0; display: flex; justify-content: center; }
+        .toolbar-family { margin: 0; padding: 0; border: 0; }
+        .toolbar .toolbar-end { display: none; }
+        header.site .phone-guide { display: inline-flex; }
+        .family-switcher { width: 100%; }
+        .toolbar-link { width: 100%; flex-direction: column; justify-content: center; gap: 2px; min-height: 58px;
+                        padding: 4px 0; border-radius: 14px; font-size: 11.5px; line-height: 1.15; }
+        .toolbar-link span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .family-switcher summary .chevron { display: none; }
+        .family-switcher ul { top: auto; bottom: calc(100% + 12px); }
+        .banner > svg { display: none; }
+        .tab-list { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; }
+        .tab-list label { flex: none; }
+        .visit-form .form-actions { bottom: calc(76px + env(safe-area-inset-bottom)); }
+        /* The quick check takes the whole screen: no tab bar, answers within reach of a thumb */
+        body.focus-mode { padding-bottom: 0; }
+        body.focus-mode .toolbar { display: none; }
+        .quick-check-card { padding: 18px 16px; }
+        .quick-check-card .tile.big { width: 64px; height: 64px; border-radius: 20px; }
+        .quick-check-card h1 { margin: 8px 0 4px; font-size: 26px; }
+        .quick-check-card h2 { margin: 12px 0 2px; font-size: 22px; }
+        .quick-check-claim { margin: 4px 0; font-size: 16px; }
+        .quick-check-goal { font-size: 19px; }
+        .quick-check-answers { margin-top: 16px; gap: 10px; }
+        .quick-check-answers button, .quick-check-answers .button { min-height: 58px; font-size: 20px; }
+        .visit-form .form-actions input[type=submit] { width: 100%; }
+        /* Meeting brief: one card per concern instead of a four-column table */
+        .brief-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+        .brief-table, .brief-table tbody, .brief-table tr, .brief-table td { display: block; width: 100%; }
+        .brief-table tr { margin: 0 0 14px; padding: 4px 16px; border: 2px solid var(--sky); border-radius: 18px; background: #fff; }
+        .brief-table td, .brief-sheet tbody tr:last-child td { padding: 10px 0; border-bottom: 2px solid var(--line); }
+        .brief-sheet tbody tr td:last-child { border-bottom: 0; }
+        .brief-table td[data-label]::before { content: attr(data-label); display: block; margin-bottom: 2px;
+                                               font-size: 0.8em; font-weight: 800; color: var(--navy); }
+      }
       @media (prefers-reduced-motion: reduce) { .button:active, input[type=submit]:active, button:active { transform: none; } }
       @media print {
         header.site, .no-print, .flash { display: none !important; }
@@ -274,7 +359,7 @@
     </style>
   </head>
 
-  <body>
+  <body class="<%= token_list("signed-in": signed_in?, "focus-mode": content_for?(:focus_mode)) %>">
     <header class="site">
       <%= link_to root_path, class: "brand" do %>
         <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#dce8f5"/><circle cx="19" cy="11" r="6" fill="#fff"/><circle cx="45" cy="12" r="5.5" fill="#2e4372"/><path d="M32 31C30 25 24 22.5 18.5 23.5 12 25 8.5 31.5 10 38 11.5 44.5 20 50.5 32 57" fill="none" stroke="#8fa3cc" stroke-width="5.5" stroke-linecap="round"/><path d="M32 31C34 25 40 22.5 45.5 23.5 52 25 55.5 31.5 54 38 52.5 44.5 44 50.5 32 57" fill="none" stroke="#2e4372" stroke-width="5.5" stroke-linecap="round"/></svg>
@@ -283,6 +368,8 @@
       <span class="tagline">Because "fixed" should mean verified</span>
       <nav class="account" aria-label="Account">
         <% if signed_in? %>
+          <%# On phones the guide moves here from the toolbar, so the tab bar has room for every label. %>
+          <%= link_to "?", tour_path, class: "phone-guide", aria: { label: "Open the five-step guide" } %>
           <%= avatar(current_user, size: 38) %>
           <span class="muted">Signed in as <%= current_user.name %></span>
           <%= button_to "Sign out", sign_out_path, method: :delete %>

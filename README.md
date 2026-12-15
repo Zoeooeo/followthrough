@@ -2,7 +2,9 @@
 
 FollowThrough helps families keep track of care concerns for someone in a nursing home or assisted living facility. When staff say they've fixed a problem, the family records what they said and marks the concern **Reported fixed**. On the next visit, a different relative checks the fix and records what they saw as part of logging that visit. The concern becomes **Verified** only when a relative confirms the fix.
  
-**Live app:** https://followthrough-team-d64d6d9bc835.herokuapp.com/
+**Live app (final version):** [LAUNCH APP URL]
+
+Earlier submissions are kept as Git tags: `iter2-submission` (Iteration 2) and `demo-submission` (Project Demo).
 
 ## Team members
 
@@ -21,13 +23,13 @@ Users can also sign in with one of the shared demo accounts. All three are in Li
 
 | Account | Role | What to try |
 | --- | --- | --- |
-| amy@example.com | Relative | The home page shows a recheck assigned to Amy. Choose **Log a visit**, check the fix against the Signal Card, and save the visit with what she saw. |
+| amy@example.com | Relative | The home page shows a recheck assigned to Amy. Choose **Check fixes for Linda Chen** to answer it on its own screen with **Yes, fixed** or **No, not fixed**, or choose **Log a visit** to record the whole visit. |
 | david@example.com | Organizer | The Family page shows the invite code and lets David manage who has access. David opened the water cup concern, so he can't recheck it. |
 | grace@example.com | Relative | Open the Meeting brief to compare what staff reported with what the family saw. |
 
 ## Features
 
-Iteration 1 built the core workflow. Iteration 2 adds accounts, the shared family space, recheck assignments, visit logs, and the meeting brief.
+Iteration 1 built the core workflow. Iteration 2 adds accounts, the shared family space, recheck assignments, visit logs, and the meeting brief. The Demo Day version adds the demo family, the toolbar and the five-step guide. The final version is built for phones: a tab bar, the quick check, dictation, and adding the app to the home screen.
 
 | Feature | What a user can do | User stories |
 | --- | --- | --- |
@@ -40,6 +42,10 @@ Iteration 1 built the core workflow. Iteration 2 adds accounts, the shared famil
 | Staff responses | Record what staff said. The concern becomes Reported fixed and the recheck is assigned to another relative. | [4_staff_response](features/4_staff_response.feature), [8_recheck_assignment](features/8_recheck_assignment.feature) |
 | Rechecks | The assigned relative sees the recheck first on their home page and records it while logging a visit, using the Signal Card checklist. Each recheck links back to the visit it came from. If plans change, any relative can reassign the recheck or open it to anyone in the family. | [5_recheck](features/5_recheck.feature), [8_recheck_assignment](features/8_recheck_assignment.feature), [10_visit_log](features/10_visit_log.feature) |
 | Meeting brief | Pick a period and see how many fixes staff reported, how many the family verified, and each concern side by side. Print it or save it as a PDF. | [9_meeting_brief](features/9_meeting_brief.feature) |
+| Quick check | Check reported fixes one at a time, full screen, with **Yes, fixed**, **No, not fixed** and **Skip for now**. Each answer is saved right away as a recheck, and skipped fixes stay on the list. Offered from the home page and the resident page. | [13_quick_check](features/13_quick_check.feature) |
+| Guide and toolbar | A five-step guide for new users. A toolbar reaches every main page for the family on screen, and relatives in several families switch between them from it. | [12_guide_and_toolbar](features/12_guide_and_toolbar.feature) |
+| On a phone | The toolbar becomes a tab bar at the bottom of the screen, the meeting brief turns into one card per concern, and visit choices are large enough to tap. The app can be added to the home screen and opens without the browser bar. | [pwa_spec](spec/requests/pwa_spec.rb) |
+| Dictation | **Dictate** next to "What did you see?" turns speech into text in browsers that support speech recognition. Only the text is saved. | Browser feature, checked by hand on Chrome and Safari |
 
 ### How the core workflow fits together
 
@@ -89,6 +95,14 @@ Each step is covered by Cucumber: opening a concern (`3_open_concern.feature`), 
 - **One action for a visitor.** Logging a visit and recording a recheck used to be two separate forms, so it was unclear which one a visitor should use. A visitor now only logs a visit. The visit form lists the fixes they can check (their own assignments first) with the Signal Card checklist, and saving the visit saves those rechecks with it. The concern page and the home page point to **Log a visit** instead of a separate recheck form, and each recheck links back to its visit.
 - **Gentler wording for access.** The organizer now chooses **Remove access** instead of removing someone from the family, and the message says the person no longer has access to the family space and can rejoin with the invite code. The browser asks the organizer to confirm before access is removed, so a mistaken click can be cancelled.
 
+### Changes after Demo Day feedback
+
+Our instructor suggested watching families use FollowThrough on a phone, a more focused screen for pending checks such as "Was her hearing aid in?", voice memos, and reminders during a visit.
+
+- **Built for phones.** On a small screen the toolbar moves to the bottom like an app's tab bar, the meeting brief becomes one card per concern, and every choice on the visit form is a large card. Relatives can add FollowThrough to their home screen.
+- **Quick check.** Each reported fix gets its own screen: what staff said, what fixed looks like, the Signal Card checklist, and three large answers. Answering saves the recheck and moves to the next fix.
+- **Dictation.** Relatives can speak their visit notes instead of typing them. We keep the text only, since Heroku does not store uploaded files.
+
 ### UI sketches
 
 Zoe Li drew our UI sketches by hand. They are in [docs/ui-sketches.pdf](docs/ui-sketches.pdf).
@@ -115,6 +129,12 @@ open ──staff response──> reported_fixed ──recheck──> verified �
 A new staff response moves an **Open**, **Not verified** or **Recurred** concern to **Reported fixed**. Once a fix is **Verified**, a recheck can only record that the problem came back. The relative who opened a concern can't record its recheck, and the recheck can only be assigned, or reassigned, to another member of the family.
 
 See the rules in [CareConcern](app/models/care_concern.rb), [StaffResponse](app/models/staff_response.rb), [Recheck](app/models/recheck.rb) and [MeetingBrief](app/models/meeting_brief.rb), and the [model specs](spec/models/).
+
+## Next steps
+
+- **Test with real families.** Ask families who take turns visiting a parent to use FollowThrough on their phones for several weeks, watch how they use it, and track completed rechecks, time to verify and recurring concerns.
+- **Reminders during a visit.** Reminding a relative when they arrive at the facility needs location in the background and push notifications, which browsers do not reliably allow. A native app could do this.
+- **Voice memos.** Keeping the audio as well as the transcript needs file storage outside Heroku, such as Amazon S3.
 
 ## Run locally
 

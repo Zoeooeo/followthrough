@@ -22,6 +22,14 @@ RSpec.describe "Try a demo family", type: :request do
                                      "Your rechecks", "Water cup out of reach", "Signed in as Guest")
   end
 
+  it "limits how many demo families one network can start" do
+    DemosController::DEMO_LIMIT.times { post demo_path }
+    post demo_path
+
+    expect(response).to redirect_to(sign_in_path)
+    expect(flash[:alert]).to include("Too many demo families")
+  end
+
   it "does not start a demo for someone already signed in" do
     sign_in_as(create_user(name: "Amy"))
 

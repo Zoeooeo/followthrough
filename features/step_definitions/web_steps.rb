@@ -156,3 +156,12 @@ end
 Then("I should not see the staff response form") do
   expect(page).not_to have_css("#staff-response-form")
 end
+
+# The family list sits in a closed <details> menu until it is opened, so look past visibility to click it.
+When("I switch to {string} from the toolbar") do |name|
+  find(".family-switcher ul a", text: name, visible: :all).click
+end
+
+Then("the toolbar should be showing {string}") do |name|
+  expect(page).to have_css(".family-switcher summary", text: name)
+end

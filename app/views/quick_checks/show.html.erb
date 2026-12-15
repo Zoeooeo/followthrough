@@ -1,0 +1,55 @@
+<% content_for :title, "Check fixes" %>
+<% content_for :focus_mode, "true" %>
+
+<section class="quick-check">
+  <p class="quick-check-top">
+    <%= link_to "Done for now", resident_path(@resident) %>
+    <% if @concern %>
+      <span class="muted"><%= pluralize(@remaining.size, "fix") %> left to check</span>
+    <% end %>
+  </p>
+
+  <% if @concern %>
+    <%# One fix per screen: what staff said, what fixed looks like, and three large answers. %>
+    <div id="<%= dom_id(@concern, :quick_check) %>" class="quick-check-card">
+      <%= concern_tile(@concern, big: true) %>
+      <h1><%= @concern.title %></h1>
+      <% said = @concern.staff_responses.max_by(&:created_at) %>
+      <% if said %>
+        <p class="quick-check-claim"><strong><%= said.staff_name %></strong> said: “<%= said.statement %>”</p>
+      <% end %>
+
+      <h2>Is it fixed?</h2>
+      <p class="quick-check-goal"><%= @concern.fixed_goal %></p>
+      <% if @concern.signal_item %>
+        <p class="label">Check for (from the Signal Card)</p>
+        <ul class="recheck-checklist">
+          <% @concern.signal_item.checklist.each do |item| %>
+            <li><%= item %></li>
+          <% end %>
+        </ul>
+      <% end %>
+
+      <div class="quick-check-answers">
+        <%= button_to "Yes, fixed", resident_quick_check_path(@resident),
+                      params: { concern_id: @concern.id, result: "verified", skipped: @skipped_ids }, class: "answer-yes" %>
+        <%= button_to "No, not fixed", resident_quick_check_path(@resident),
+                      params: { concern_id: @concern.id, result: "not_verified", skipped: @skipped_ids }, class: "answer-no" %>
+        <%= link_to "Skip for now", resident_quick_check_path(@resident, skipped: @skipped_ids + [@concern.id]), class: "button secondary" %>
+      </div>
+    </div>
+  <% else %>
+    <div class="quick-check-card">
+      <%= topic_tile("note", big: true) %>
+      <h1>All done for now</h1>
+      <% if @skipped_ids.any? %>
+        <p>You skipped <%= pluralize(@skipped_ids.size, "fix") %>. They stay on your list for next time.</p>
+      <% else %>
+        <p>Nothing left to check right now.</p>
+      <% end %>
+      <div class="quick-check-answers">
+        <%= link_to "Log the rest of your visit", new_resident_visit_path(@resident), class: "button" %>
+      </div>
+    </div>
+  <% end %>
+</section>

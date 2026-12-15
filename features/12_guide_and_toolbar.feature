@@ -28,3 +28,14 @@ Feature: Find my way around as a new user
     Given I am on the new visit page for "Linda Chen"
     When I follow "Brief"
     Then I should see "Staff said vs. family saw"
+
+  Scenario: A relative in two families switches between them from the toolbar
+    Given a resident "Robert Kim" exists
+    And I am in the family of "Robert Kim"
+    When I go to the home page
+    Then the toolbar should be showing "Linda Chen"
+    When I switch to "Robert Kim" from the toolbar
+    Then I should see "Robert Kim"
+    And the toolbar should be showing "Robert Kim"
+    When I go to the home page
+    Then the toolbar should be showing "Robert Kim"

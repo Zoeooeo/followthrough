@@ -68,8 +68,8 @@
     <tbody>
       <% @brief.rows.each do |row| %>
         <tr id="<%= dom_id(row.concern, :brief) %>">
-          <td class="brief-concern"><%= row.concern.title %></td>
-          <td>
+          <td class="brief-concern" data-label="Concern"><%= row.concern.title %></td>
+          <td data-label="Staff said">
             <% row.staff_responses.each do |response| %>
               <div class="brief-entry">
                 <span class="brief-meta"><%= short_date(response.said_on) %> · <%= response.staff_name %></span>
@@ -78,7 +78,7 @@
             <% end %>
             <% if row.staff_responses.empty? %><span class="muted">Nothing in this period</span><% end %>
           </td>
-          <td>
+          <td data-label="Family saw">
             <% row.rechecks.each do |recheck| %>
               <div class="brief-entry">
                 <span class="brief-meta"><%= short_date(recheck.created_at) %> · <%= recheck.checked_by.name %></span>
@@ -88,7 +88,7 @@
             <% end %>
             <% if row.rechecks.empty? %><span class="muted">No recheck yet</span><% end %>
           </td>
-          <td class="brief-outcome"><strong><%= row.outcome_label %></strong></td>
+          <td class="brief-outcome" data-label="Outcome"><strong><%= row.outcome_label %></strong></td>
         </tr>
       <% end %>
     </tbody>

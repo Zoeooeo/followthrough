@@ -20,7 +20,12 @@
 <section id="my-rechecks" class="panel">
   <h2 style="margin-top: 0">Your rechecks</h2>
   <% if @my_rechecks.any? %>
-    <p class="hint">Staff say these are fixed. You were asked to check them on your next visit. Record what you saw when you log the visit.</p>
+    <p class="hint">Staff say these are fixed. You were asked to check them on your next visit. Check them one at a time, or record what you saw when you log the visit.</p>
+    <div class="actions" style="margin: 0 0 10px">
+      <% @my_rechecks.map(&:resident).uniq.each do |resident| %>
+        <%= link_to "Check fixes for #{resident.name}", resident_quick_check_path(resident), class: "button" %>
+      <% end %>
+    </div>
     <ul class="list">
       <% @my_rechecks.each do |concern| %>
         <li id="<%= dom_id(concern, :my_recheck) %>">

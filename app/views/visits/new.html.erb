@@ -6,7 +6,7 @@
 
 <%= render "shared/errors", record: @visit %>
 
-<%= form_with model: [@resident, @visit] do |form| %>
+<%= form_with model: [@resident, @visit], class: "visit-form" do |form| %>
   <div class="field">
     <%= form.label :visited_on %>
     <%= form.date_field :visited_on, max: Date.current %>
@@ -33,8 +33,16 @@
   <% end %>
 
   <div class="field">
-    <%= form.label :notes %>
+    <div class="label-row">
+      <%= form.label :notes %>
+      <%# Shown only where the browser can turn speech into text (see the script at the end). %>
+      <button type="button" id="dictate-notes" class="secondary dictate" aria-pressed="false" hidden>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+        <span>Dictate</span>
+      </button>
+    </div>
     <%= form.text_area :notes, placeholder: "e.g. Hands tucked under her arms. Window was open. Ate most of lunch." %>
+    <p id="dictate-status" class="hint" role="status" hidden></p>
   </div>
 
   <% if @waiting_checks.any? || @verified_checks.any? %>
@@ -61,5 +69,60 @@
     </section>
   <% end %>
 
-  <%= form.submit "Save visit" %>
+  <div class="form-actions"><%= form.submit "Save visit" %></div>
 <% end %>
+
+<script>
+  // Dictate: speak instead of typing into "What did you see?". The browser turns speech into text.
+  // FollowThrough keeps only the text, never the audio. Browsers without speech recognition never show the button.
+  (function () {
+    var Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    var button = document.getElementById("dictate-notes");
+    var notes = document.getElementById("visit_notes");
+    var status = document.getElementById("dictate-status");
+    if (!Recognition || !button || !notes) return;
+
+    var label = button.querySelector("span");
+    var recognition = null;
+    var failed = false;
+    button.hidden = false;
+
+    function say(message) {
+      status.textContent = message;
+      status.hidden = !message;
+    }
+
+    button.addEventListener("click", function () {
+      if (recognition) { recognition.stop(); return; }
+
+      recognition = new Recognition();
+      recognition.lang = document.documentElement.lang || "en";
+      recognition.continuous = true;
+      recognition.interimResults = false;
+      failed = false;
+
+      recognition.onresult = function (event) {
+        for (var i = event.resultIndex; i < event.results.length; i++) {
+          if (!event.results[i].isFinal) continue;
+          var text = event.results[i][0].transcript.trim();
+          if (text) notes.value = notes.value.trim() ? notes.value.trim() + " " + text : text;
+        }
+      };
+      recognition.onerror = function (event) {
+        failed = true;
+        say(event.error === "not-allowed" ? "Allow the microphone to dictate, or type instead." : "Dictation stopped. You can type instead.");
+      };
+      recognition.onend = function () {
+        recognition = null;
+        label.textContent = "Dictate";
+        button.setAttribute("aria-pressed", "false");
+        if (!failed) say("");
+      };
+
+      recognition.start();
+      label.textContent = "Stop";
+      button.setAttribute("aria-pressed", "true");
+      say("Listening. Speak, then tap Stop.");
+    });
+  })();
+</script>

@@ -75,6 +75,9 @@
   <% else %>
     <%= empty_state "No rechecks due right now.", art: "quiet" %>
   <% end %>
+  <% if @rechecks_due.any? { |concern| concern.opened_by != current_user } %>
+    <p><%= link_to "Check fixes now", resident_quick_check_path(@resident), class: "button" %></p>
+  <% end %>
 </section>
 
 <section id="concerns" class="panel tab-panel">

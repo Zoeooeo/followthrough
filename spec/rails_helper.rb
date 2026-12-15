@@ -22,4 +22,6 @@ RSpec.configure do |config|
   config.include TestData
   config.include AuthHelpers, type: :request
   config.include ActiveSupport::Testing::TimeHelpers
+  # Every example starts with no demo families counted against the rate limit.
+  config.before { DemosController::DEMO_LIMIT_STORE.clear }
 end
