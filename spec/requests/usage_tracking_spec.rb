@@ -1,6 +1,6 @@
 require "rails_helper"
 
-RSpec.describe "Usage tracking for Demo Day", type: :request do
+RSpec.describe "Usage tracking", type: :request do
   def names
     UsageEvent.order(:id).pluck(:name)
   end

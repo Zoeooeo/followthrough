@@ -4,7 +4,7 @@ FollowThrough helps families keep track of care concerns for someone in a nursin
  
 **Live app (final version):** https://followthrough-launch-a6a4a3da1d3e.herokuapp.com/
 
-Earlier submissions are kept as Git tags: `iter2-submission` (Iteration 2) and `demo-submission` (Project Demo).
+Earlier versions are kept as Git tags: `iter2-submission` and `demo-submission`.
 
 ## Team members
 
@@ -29,7 +29,7 @@ Users can also sign in with one of the shared demo accounts. All three are in Li
 
 ## Features
 
-Iteration 1 built the core workflow. Iteration 2 adds accounts, the shared family space, recheck assignments, visit logs, and the meeting brief. The Demo Day version adds the demo family, the toolbar and the five-step guide. The final version is built for phones: a tab bar, the quick check, dictation, and adding the app to the home screen.
+Iteration 1 built the core workflow. Iteration 2 adds accounts, the shared family space, recheck assignments, visit logs, and the meeting brief. The demo version adds the demo family, the toolbar and the five-step guide. The final version is built for phones: a tab bar, the quick check, dictation, and adding the app to the home screen.
 
 | Feature | What a user can do | User stories |
 | --- | --- | --- |
@@ -91,14 +91,12 @@ sequenceDiagram
 
 Each step is covered by Cucumber: opening a concern (`3_open_concern.feature`), recording staff responses and assigning the recheck (`4_staff_response.feature`, `8_recheck_assignment.feature`), and checking fixes while logging a visit (`5_recheck.feature`). The error case is the scenario "The relative who opened the concern cannot record its recheck" in `8_recheck_assignment.feature`.
 
-### Changes after iteration 2 feedback
+### Design changes
 
 - **One action for a visitor.** Logging a visit and recording a recheck used to be two separate forms, so it was unclear which one a visitor should use. A visitor now only logs a visit. The visit form lists the fixes they can check (their own assignments first) with the Signal Card checklist, and saving the visit saves those rechecks with it. The concern page and the home page point to **Log a visit** instead of a separate recheck form, and each recheck links back to its visit.
 - **Gentler wording for access.** The organizer now chooses **Remove access** instead of removing someone from the family, and the message says the person no longer has access to the family space and can rejoin with the invite code. The browser asks the organizer to confirm before access is removed, so a mistaken click can be cancelled.
 
-### Changes after Demo Day feedback
-
-Our instructor suggested watching families use FollowThrough on a phone, a more focused screen for pending checks such as "Was her hearing aid in?", voice memos, and reminders during a visit.
+Relatives usually open FollowThrough standing in the resident's room with a phone in one hand, so the final version is designed around that moment.
 
 - **Built for phones.** On a small screen the toolbar moves to the bottom like an app's tab bar, the meeting brief becomes one card per concern, and every choice on the visit form is a large card. Relatives can add FollowThrough to their home screen.
 - **Quick check.** Each reported fix gets its own screen: what staff said, what fixed looks like, the Signal Card checklist, and three large answers. Answering saves the recheck and moves to the next fix.
@@ -111,10 +109,10 @@ Zoe Li drew our UI sketches by hand. They are in [docs/ui-sketches.pdf](docs/ui-
 | Sketch | Status |
 | --- | --- |
 | Signal Card | Implemented in iteration 1, search and "updated by" added in iteration 2 |
-| Concern detail and recheck | Implemented in iteration 1, progress bar and recheck assignment added in iteration 2, rechecks recorded from the visit log after feedback |
+| Concern detail and recheck | Implemented in iteration 1, progress bar and recheck assignment added in iteration 2, rechecks recorded from the visit log |
 | Family home (my rechecks first, open concerns) | Implemented in iteration 2 |
 | Family space (members, roles, invites) | Implemented in iteration 2 with invite codes |
-| Log a visit | Implemented in iteration 2, rechecks moved onto this form after feedback |
+| Log a visit | Implemented in iteration 2, rechecks recorded on this form |
 | Care plan meeting brief | Implemented in iteration 2 |
 
 Photo uploads from the sketches are left out because Heroku does not keep uploaded files.
@@ -153,7 +151,7 @@ Open [localhost:3000](http://localhost:3000) and sign in with a demo account fro
 
 ### Demo data
 
-All names in the sample data and tests are fictional and used only for this class demo. This includes the resident (Linda Chen), her family members (David, Amy, Grace), the staff members, and the care facility (Greenview Nursing Home). Any resemblance to real people or facilities is coincidental. **Try a demo family** copies the same fictional story for each guest.
+All names in the sample data and tests are fictional and used only for demonstration. This includes the resident (Linda Chen), her family members (David, Amy, Grace), the staff members, and the care facility (Greenview Nursing Home). Any resemblance to real people or facilities is coincidental. **Try a demo family** copies the same fictional story for each guest.
 
 ## Tests
 
@@ -202,9 +200,9 @@ heroku run bin/rails db:seed -a YOUR-APP-NAME                   # Heroku, after 
 
 **Within iteration 2.** Later changes, such as linking each recheck to the visit it was recorded on and marking demo families, only add columns. Existing data is kept. Run `bin/rails db:migrate` locally. On Heroku the release step runs the migrations during `git push heroku main`.
 
-## Demo Day
+## Demo version
 
-The Demo Day version lives on the `demo-iteration` branch and runs on its own Heroku app, so the iteration 2 submission stays as it was graded.
+The demo version lives on the `demo-iteration` branch and runs on its own Heroku app, so each earlier version keeps running unchanged.
 
 - **New look.** The proposal-video blue drawn as stickers: navy outlines with a hard shadow, Nunito headings and one marigold colour for the main action. Original illustrations throughout: a family visit on the sign in page, the resident's room on her page, an icon for each kind of concern and signal (picked from its words, for example "cup" or "glasses"), an illustrated avatar for each relative and a dashed one for staff, faces for how she seemed on a visit, a progress path with three illustrated stops, and drawings for empty lists. Status colours keep their meaning (dashed orange for staff, solid green for family).
 - **Toolbar.** Every page has Home, the family's name, Visits, Concerns, Brief, Family and Guide one tap away, with the current part marked. It follows the family on screen and, on the home page, the family looked at last. Someone in several families switches between them from a menu on the name.
@@ -215,7 +213,7 @@ The Demo Day version lives on the `demo-iteration` branch and runs on its own He
 - **Usage curves.** The app counts demos started, sign ups, concerns opened, visits logged and rechecks recorded, with no personal details. `bin/rails usage:report` prints the daily counts as CSV.
 
 ```bash
-git push demo-heroku demo-iteration:main                                   # deploy the Demo Day branch
+git push demo-heroku demo-iteration:main                                   # deploy the demo version
 heroku run bin/rails demo:reset_story -a followthrough-demo                # before recording
 heroku run bin/rails usage:report -a followthrough-demo > usage.csv        # usage curves for the deck
 ```
@@ -225,7 +223,7 @@ heroku run bin/rails usage:report -a followthrough-demo > usage.csv        # usa
 ```
 app/models/          User, Membership, Resident, SignalItem, Visit, CareConcern, StaffResponse, Recheck, MeetingBrief,
                      DemoFamily (builds and deletes each guest's sample family),
-                     UsageEvent and UsageReport (daily usage counts for Demo Day)
+                     UsageEvent and UsageReport (daily usage counts)
 app/controllers/     Resource controllers. Family records are nested under /residents/:resident_id
                      and only load for members of that family.
 app/views/           Server-rendered pages, no JavaScript required

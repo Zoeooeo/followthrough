@@ -1,5 +1,5 @@
 # Daily counts of UsageEvent names, one row per day with zeros filled in,
-# printed as CSV by `bin/rails usage:report` for the usage curves in the Demo Day deck.
+# printed as CSV by `bin/rails usage:report` for the usage curves in the demo deck.
 class UsageReport
   attr_reader :from, :to
 
